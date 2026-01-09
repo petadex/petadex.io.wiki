@@ -4,6 +4,15 @@
 
 PETadex SQL database is an ordered and accessible way to access the petadex project data via pgadmin4 or your favourite PostgreSQL program.
 
+## Petadex Access
+Server Name: petadex
+Host Name: petadex.ccz9y6yshbls.us-east-1.rds.amazonaws.com
+Port: 5432
+Database: postgres
+User: readonly_user
+Password: petadex
+Role: readonly_user
+
 This documentation is automatically generated from the live database schema.
 
 ---
