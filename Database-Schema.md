@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Sun Jan 11 03:55:02 UTC 2026
+Auto-generated on Mon Jan 12 16:25:23 UTC 2026
 
 
 ## Tables
@@ -342,6 +342,36 @@ Auto-generated on Sun Jan 11 03:55:02 UTC 2026
  | alignment | character varying | Yes |  | Script used for alignment to a reference structure |
 
 
+### PETADEX_ENZYMES Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | id | integer | No | nextval('petadex_enzymes_id_seq'::regclass) |  |
+ | library | character varying(255) | Yes |  |  |
+ | contig | character varying(255) | Yes |  |  |
+ | ka_coverage | text | Yes |  |  |
+ | component | integer | Yes |  |  |
+ | taxonomy | character varying(100) | Yes |  |  |
+ | family | integer | Yes |  |  |
+ | enzyme | integer | Yes |  |  |
+ | genbank_id | character varying(100) | Yes |  |  |
+ | orf_number | integer | Yes |  |  |
+ | domain_start | integer | Yes |  |  |
+ | domain_end | integer | Yes |  |  |
+ | domain_name | character varying(255) | Yes |  |  |
+ | orf_start | integer | Yes |  |  |
+ | orf_end | integer | Yes |  |  |
+ | strand | character(1) | Yes |  |  |
+ | type | character varying(50) | Yes |  |  |
+ | length | integer | Yes |  |  |
+ | frame | character varying(10) | Yes |  |  |
+ | start_codon | character varying(10) | Yes |  |  |
+ | stop_codon | character varying(10) | Yes |  |  |
+ | aa_sequence | text | Yes |  |  |
+
+
 ### PETADEX_LOGAN_MATCHES Table
 
 **Description:** No description available
@@ -435,6 +465,25 @@ Auto-generated on Sun Jan 11 03:55:02 UTC 2026
  | auth_srid | integer | Yes |  |  |
  | srtext | character varying(2048) | Yes |  |  |
  | proj4text | character varying(2048) | Yes |  |  |
+
+
+### SYNTHETIC_PROTEINS Table
+
+**Description:** Contains the amino acid sequences of proteins (synthetic proteins) derived from variants.
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | synthetic_protein_id | character varying(7) | No |  | Primary key.                                                                                                                                    +
+ Unique identifier for proteins with experimental data. The identifier starts with two letters indicating the publication or research group who first described the sequence and is followed by 5 digits.+
+ ex. LG00001 |
+ | synonyms | ARRAY | Yes |  | Common names often used to describe the protein. |
+ | aa_sequence | character varying | Yes |  | Amino acid sequence of the protein. |
+ | variant_ids | integer | Yes |  | Foreign key to table "variant_dictionary".                                                                                                                           +
+ The natural protein sequences (variants) that the synthetic protein was derived from. The first listed variant is the amino acid sequence that the genotype is applied to. |
+ | genotype | character varying | Yes |  | HGVS nomenclature describing changes applied to a natural amino acid sequence to produce the synthetic protein amino acid sequence. |
+ | genotype_description | character varying | Yes |  | Brief description of the genotype / mutations made to the natural amino acid sequence. |
+ | engineering_method | character varying | Yes |  | The method/script used to create/engineer the amino acid sequence. |
+ | date_entered | timestamp with time zone | Yes | now() | Automatically enters the current date. |
 
 
 ### VARIANT_DICTIONARY Table
