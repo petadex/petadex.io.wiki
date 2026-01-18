@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Mon Jan 12 16:25:23 UTC 2026
+Auto-generated on Sun Jan 18 03:50:14 UTC 2026
 
 
 ## Tables
@@ -467,7 +467,44 @@ Auto-generated on Mon Jan 12 16:25:23 UTC 2026
  | proj4text | character varying(2048) | Yes |  |  |
 
 
-### SYNTHETIC_PROTEINS Table
+### UPDATE_PLATE_DATA Table
+
+**Description:** This table contains all of the output readings from plate assays.
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | well_id | integer | No | nextval('well_id_seq'::regclass) | Primary key.                                                                                 +
+ A unique identifier for the measurement taken/calculated from a plate assay. |
+ | construct_id | integer | No |  | Foreign key to table "synthesized_constructs".                                                                          +
+ Unique identifier for plasmids cloned with the genes of synthetic proteins. |
+ | plate_id | character varying(7) | No |  | Foreign key to table "plate_metadata".                                                                         +
+ The unique identifier for a plate measurement at a give time. |
+ | column | integer | Yes |  | The physical column of the well within the plate. |
+ | row | integer | Yes |  | The physical row of the well within the plate. |
+ | readout_value | real | No |  | The measured value of the given well. The datatype being measured is held in the column "readout_type". |
+ | readout_type | character varying | No |  | The type of data that is being measured, specifying any modifications made to the data.                       +
+ ex. melting temperature |
+ | modification_script | character varying | Yes |  | The script used to modify the measurement, held within the GitHub repository "petadex/root/scripts". |
+ | date_entered | timestamp with time zone | No | now() | Automatically enters the current date. |
+
+
+### UPDATE_SYNTHESIZED_CONSTRUCTS Table
+
+**Description:** Contains the vectors used to produce a synthetic protein, whose activity has been validated in a wet lab experiment.
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | construct_id | integer | No | nextval('construct_id_seq'::regclass) | Primary key.                                                                                                                                                                                                                            +
+ Unique identifier for plasmids cloned with the genes of synthetic proteins. The identifier is an integer. |
+ | plasmid | character varying | No |  | The name of the plasmid backbone that the gene for the synthetic protein was cloned into.  |
+ | synthetic_protein_id | integer | No |  | Foreign key to table "synthetic_proteins".                                                                                                                                                                                                                           +
+ The synthetic protein that corresponds to the translated open reading frame of the plasmid. |
+ | codon_optimized_organism | character varying | Yes |  | The organism that the gene of the synthetic protein was optimized for. |
+ | nt_gene_orf | character varying | Yes |  | The main nucleotide sequence of the open reading frame of the plasmid. This is the reverse translated sequence of the synthetic protein. The nucleotide sequence may include a portion of the backbone if that sequence is present within the open reading frame. |
+ | date_entered | timestamp with time zone | No | now() | Automatically enters the current date. |
+
+
+### UPDATE_SYNTHETIC_PROTEINS Table
 
 **Description:** Contains the amino acid sequences of proteins (synthetic proteins) derived from variants.
 
