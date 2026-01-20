@@ -6,7 +6,7 @@ This documentation is automatically generated from the route files and shows whi
 
 ---
 
-**Auto-generated**: 2026-01-10
+**Auto-generated**: 2026-01-20
 **Purpose**: Maps API endpoints to database tables/columns to identify breaking changes
 
 ---
@@ -17,6 +17,13 @@ This documentation is automatically generated from the route files and shows whi
 |----------|--------|--------|
 | `/api/aa-seq-features/` | GET | aa_seq_features |
 | `/api/aa-seq-features/:accession` | GET | aa_seq_features |
+| `/api/enzymes/` | GET | None |
+| `/api/enzymes/:enzyme_id` | GET | enzyme_fastaa, enzyme_taxonomy |
+| `/api/enzymes/accession/:accession` | GET | enzyme_fastaa, enzyme_taxonomy |
+| `/api/enzymes/:enzyme_id/variants` | GET | variant_dictionary |
+| `/api/enzymes/family/:family_id` | GET | enzyme_fastaa, enzyme_taxonomy |
+| `/api/enzymes/component/:component_id` | GET | enzyme_fastaa, enzyme_taxonomy |
+| `/api/enzymes/stats/overview` | GET | enzyme_fastaa, enzyme_taxonomy, variant_dictionary |
 | `/api/fastaa/` | GET | with_sra_and_biosample_loc_metadata, fastaa |
 | `/api/fastaa/:accession` | GET | with_sra_and_biosample_loc_metadata, fastaa |
 | `/api/gene-details/:accession/header` | GET | with_sra_and_biosample_loc_metadata |
@@ -31,6 +38,8 @@ This documentation is automatically generated from the route files and shows whi
 | `/api/pdb/:pdb_id` | GET | pdb_accessions |
 | `/api/plate-data/gene/:gene/average` | GET | plate_data, plate_metadata |
 | `/api/plate-data/gene/:gene` | GET | plate_data |
+| `/api/plate-data/activity/gene/:gene` | GET | plate_activity_view |
+| `/api/plate-data/experiment/:exp_id` | GET | plate_activity_view |
 
 ---
 
@@ -74,6 +83,208 @@ SELECT * FROM aa_seq_features WHERE accession = $1
 
 ---
 
+## Enzymes Routes
+
+Base: `/api/enzymes`
+
+### GET `/api/enzymes/`
+
+**Tables**: None
+
+---
+
+### GET `/api/enzymes/:enzyme_id`
+
+**Parameters**: `enzyme_id`
+
+**Tables**: enzyme_fastaa, enzyme_taxonomy
+
+**Columns**:
+- `e`: enzyme_id, translated_sequence, genbank_accession_id, contig_id, orf_start, orf_end, orf_type, library_id
+- `t`: family, family_pid, component, enzyme_id
+
+<details>
+<summary>SQL Query</summary>
+
+```sql
+SELECT
+        e.enzyme_id,
+        e.translated_sequence,
+        e.genbank_accession_id,
+        e.contig_id,
+        e.orf_start,
+        e.orf_end,
+        e.orf_type,
+        e.library_id,
+        t.family,
+        t.family_pid,
+        t.component
+      FROM enzyme_fastaa e
+      LEFT JOIN enzyme_taxonomy t ON e.enzyme_id = t.enzyme_id
+      WHERE e.enzyme_id = $1
+```
+</details>
+
+---
+
+### GET `/api/enzymes/accession/:accession`
+
+**Parameters**: `accession`
+
+**Tables**: enzyme_fastaa, enzyme_taxonomy
+
+**Columns**:
+- `e`: enzyme_id, translated_sequence, genbank_accession_id, contig_id, orf_start, orf_end, orf_type, library_id
+- `t`: family, family_pid, component, enzyme_id
+
+<details>
+<summary>SQL Query</summary>
+
+```sql
+SELECT
+        e.enzyme_id,
+        e.translated_sequence,
+        e.genbank_accession_id,
+        e.contig_id,
+        e.orf_start,
+        e.orf_end,
+        e.orf_type,
+        e.library_id,
+        t.family,
+        t.family_pid,
+        t.component
+      FROM enzyme_fastaa e
+      LEFT JOIN enzyme_taxonomy t ON e.enzyme_id = t.enzyme_id
+      WHERE e.genbank_accession_id = $1
+```
+</details>
+
+---
+
+### GET `/api/enzymes/:enzyme_id/variants`
+
+**Parameters**: `enzyme_id`
+
+**Tables**: variant_dictionary
+
+**Columns**:
+- `v`: variant_id, enzyme_id, genbank_accession_id, enzyme_pid, library_id, contig_id
+
+<details>
+<summary>SQL Query</summary>
+
+```sql
+SELECT
+        v.variant_id,
+        v.enzyme_id,
+        v.genbank_accession_id,
+        v.enzyme_pid,
+        v.library_id,
+        v.contig_id
+      FROM variant_dictionary v
+      WHERE v.enzyme_id = $1
+      ORDER BY v.enzyme_pid DESC NULLS FIRST
+```
+</details>
+
+---
+
+### GET `/api/enzymes/family/:family_id`
+
+**Parameters**: `family_id`
+
+**Tables**: enzyme_fastaa, enzyme_taxonomy
+
+**Columns**:
+- `e`: enzyme_id, translated_sequence, genbank_accession_id, contig_id, orf_start, orf_end, orf_type, library_id
+- `t`: family, family_pid, component, enzyme_id
+
+<details>
+<summary>SQL Query</summary>
+
+```sql
+SELECT
+        e.enzyme_id,
+        e.translated_sequence,
+        e.genbank_accession_id,
+        e.contig_id,
+        e.orf_start,
+        e.orf_end,
+        e.orf_type,
+        e.library_id,
+        t.family,
+        t.family_pid,
+        t.component
+      FROM enzyme_fastaa e
+      INNER JOIN enzyme_taxonomy t ON e.enzyme_id = t.enzyme_id
+      WHERE t.family = $1
+      ORDER BY t.family_pid DESC NULLS FIRST
+```
+</details>
+
+---
+
+### GET `/api/enzymes/component/:component_id`
+
+**Parameters**: `component_id`
+
+**Tables**: enzyme_fastaa, enzyme_taxonomy
+
+**Columns**:
+- `e`: enzyme_id, translated_sequence, genbank_accession_id, contig_id, orf_start, orf_end, orf_type, library_id
+- `t`: family, family_pid, component, enzyme_id
+
+<details>
+<summary>SQL Query</summary>
+
+```sql
+SELECT
+        e.enzyme_id,
+        e.translated_sequence,
+        e.genbank_accession_id,
+        e.contig_id,
+        e.orf_start,
+        e.orf_end,
+        e.orf_type,
+        e.library_id,
+        t.family,
+        t.family_pid,
+        t.component
+      FROM enzyme_fastaa e
+      INNER JOIN enzyme_taxonomy t ON e.enzyme_id = t.enzyme_id
+      WHERE t.component = $1
+      ORDER BY t.family, t.family_pid DESC NULLS FIRST
+```
+</details>
+
+---
+
+### GET `/api/enzymes/stats/overview`
+
+**Tables**: enzyme_fastaa, enzyme_taxonomy, variant_dictionary
+
+**Columns**:
+- `e`: enzyme_id
+- `t`: family, component, enzyme_id
+- `v`: variant_id, enzyme_id
+
+<details>
+<summary>SQL Query</summary>
+
+```sql
+SELECT
+        COUNT(DISTINCT e.enzyme_id) as total_enzymes,
+        COUNT(DISTINCT t.family) as total_families,
+        COUNT(DISTINCT t.component) as total_components,
+        COUNT(DISTINCT v.variant_id) as total_variants
+      FROM enzyme_fastaa e
+      LEFT JOIN enzyme_taxonomy t ON e.enzyme_id = t.enzyme_id
+      LEFT JOIN variant_dictionary v ON e.enzyme_id = v.enzyme_id
+```
+</details>
+
+---
+
 ## Fastaa Routes
 
 Base: `/api/fastaa`
@@ -83,7 +294,7 @@ Base: `/api/fastaa`
 **Tables**: with_sra_and_biosample_loc_metadata, fastaa
 
 **Columns**:
-- `f`: accession, aa_sequence, source, synonyms, date_entered, in_gene_metadata
+- `f`: accession, aa_sequence, source, synonyms, date_entered, genotype, genotype_description, synthetic, parent_accessions, parent_genes, in_gene_metadata
 - `m`: accession
 
 <details>
@@ -96,6 +307,11 @@ SELECT
         f.source,
         f.synonyms,
         f.date_entered,
+        f.genotype,
+        f.genotype_description,
+        f.synthetic,
+        f.parent_accessions,
+        f.parent_genes,
         f.in_gene_metadata,
         EXISTS(
           SELECT 1
@@ -116,7 +332,7 @@ SELECT
 **Tables**: with_sra_and_biosample_loc_metadata, fastaa
 
 **Columns**:
-- `f`: accession, aa_sequence, source, synonyms, date_entered, in_gene_metadata
+- `f`: accession, aa_sequence, source, synonyms, date_entered, genotype, genotype_description, synthetic, parent_accessions, parent_genes, in_gene_metadata
 - `m`: accession
 
 <details>
@@ -129,6 +345,11 @@ SELECT
         f.source,
         f.synonyms,
         f.date_entered,
+        f.genotype,
+        f.genotype_description,
+        f.synthetic,
+        f.parent_accessions,
+        f.parent_genes,
         f.in_gene_metadata,
         EXISTS(
           SELECT 1
@@ -419,7 +640,7 @@ Base: `/api/pdb`
 <summary>SQL Query</summary>
 
 ```sql
-SELECT pdb_id, accession, technique, relaxed, date_created, alignment
+SELECT pdb_id, accession, technique, relaxed, date_created, date_entered, alignment
        FROM pdb_accessions
        WHERE accession = $1
        ORDER BY date_created DESC
@@ -439,7 +660,7 @@ SELECT pdb_id, accession, technique, relaxed, date_created, alignment
 <summary>SQL Query</summary>
 
 ```sql
-SELECT pdb_id, accession, technique, relaxed, date_created, alignment
+SELECT pdb_id, accession, technique, relaxed, date_created, date_entered, alignment
        FROM pdb_accessions
        WHERE pdb_id = $1
 ```
@@ -501,7 +722,7 @@ SELECT
 <summary>SQL Query</summary>
 
 ```sql
-SELECT 
+SELECT
         id,
         gene,
         plate,
@@ -513,9 +734,89 @@ SELECT
         colony_size,
         date_entered,
         measurement_type
-      FROM plate_data 
+      FROM plate_data
       WHERE gene = $1
       ORDER BY plate, row, column
+```
+</details>
+
+---
+
+### GET `/api/plate-data/activity/gene/:gene`
+
+**Parameters**: `gene`
+
+**Tables**: plate_activity_view
+
+<details>
+<summary>SQL Query</summary>
+
+```sql
+SELECT
+        id,
+        gene,
+        plate,
+        readout_value,
+        measurement_type,
+        normalization_method,
+        colony_size,
+        row,
+        column,
+        plasmid,
+        exp_id,
+        exp_description,
+        media,
+        timepoint_hours,
+        temp_celsius,
+        ph,
+        organism,
+        control_genes,
+        operator,
+        date_created,
+        date_read
+      FROM plate_activity_view
+      WHERE gene = $1
+      ORDER BY plate, row, column
+```
+</details>
+
+---
+
+### GET `/api/plate-data/experiment/:exp_id`
+
+**Parameters**: `exp_id`
+
+**Tables**: plate_activity_view
+
+<details>
+<summary>SQL Query</summary>
+
+```sql
+SELECT
+        id,
+        gene,
+        plate,
+        readout_value,
+        measurement_type,
+        normalization_method,
+        colony_size,
+        row,
+        column,
+        plasmid,
+        exp_id,
+        exp_description,
+        media,
+        timepoint_hours,
+        temp_celsius,
+        ph,
+        organism,
+        control_genes,
+        operator,
+        date_created,
+        date_read
+      FROM plate_activity_view
+      WHERE exp_id = $1
+      ORDER BY gene, plate, row, column
 ```
 </details>
 
