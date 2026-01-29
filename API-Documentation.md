@@ -6,7 +6,7 @@ This documentation is automatically generated from the route files and shows whi
 
 ---
 
-**Auto-generated**: 2026-01-20
+**Auto-generated**: 2026-01-29
 **Purpose**: Maps API endpoints to database tables/columns to identify breaking changes
 
 ---
