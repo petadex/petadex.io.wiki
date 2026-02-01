@@ -6,7 +6,7 @@ This documentation is automatically generated from the route files and shows whi
 
 ---
 
-**Auto-generated**: 2026-01-29
+**Auto-generated**: 2026-02-01
 **Purpose**: Maps API endpoints to database tables/columns to identify breaking changes
 
 ---
@@ -24,6 +24,7 @@ This documentation is automatically generated from the route files and shows whi
 | `/api/enzymes/family/:family_id` | GET | enzyme_fastaa, enzyme_taxonomy |
 | `/api/enzymes/component/:component_id` | GET | enzyme_fastaa, enzyme_taxonomy |
 | `/api/enzymes/stats/overview` | GET | enzyme_fastaa, enzyme_taxonomy, variant_dictionary |
+| `/api/enzymes/families/summary` | GET | None |
 | `/api/fastaa/` | GET | with_sra_and_biosample_loc_metadata, fastaa |
 | `/api/fastaa/:accession` | GET | with_sra_and_biosample_loc_metadata, fastaa |
 | `/api/gene-details/:accession/header` | GET | with_sra_and_biosample_loc_metadata |
@@ -40,6 +41,9 @@ This documentation is automatically generated from the route files and shows whi
 | `/api/plate-data/gene/:gene` | GET | plate_data |
 | `/api/plate-data/activity/gene/:gene` | GET | plate_activity_view |
 | `/api/plate-data/experiment/:exp_id` | GET | plate_activity_view |
+| `/api/search/` | POST | None |
+| `/api/search/history` | GET | None |
+| `/api/search/results/:job_id` | GET | None |
 
 ---
 
@@ -282,6 +286,12 @@ SELECT
       LEFT JOIN variant_dictionary v ON e.enzyme_id = v.enzyme_id
 ```
 </details>
+
+---
+
+### GET `/api/enzymes/families/summary`
+
+**Tables**: None
 
 ---
 
@@ -819,6 +829,30 @@ SELECT
       ORDER BY gene, plate, row, column
 ```
 </details>
+
+---
+
+## Search Routes
+
+Base: `/api/search`
+
+### POST `/api/search/`
+
+**Tables**: None
+
+---
+
+### GET `/api/search/history`
+
+**Tables**: None
+
+---
+
+### GET `/api/search/results/:job_id`
+
+**Parameters**: `job_id`
+
+**Tables**: None
 
 ---
 
