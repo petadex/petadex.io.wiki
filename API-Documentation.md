@@ -18,6 +18,7 @@ This documentation is automatically generated from the route files and shows whi
 | `/api/aa-seq-features/` | GET | aa_seq_features |
 | `/api/aa-seq-features/:accession` | GET | aa_seq_features |
 | `/api/enzymes/` | GET | None |
+| `/api/enzymes/search` | GET | enzyme_taxonomy, family_stats, enzyme_fastaa |
 | `/api/enzymes/:enzyme_id` | GET | enzyme_fastaa, enzyme_taxonomy |
 | `/api/enzymes/accession/:accession` | GET | enzyme_fastaa, enzyme_taxonomy |
 | `/api/enzymes/:enzyme_id/variants` | GET | variant_dictionary |
@@ -96,6 +97,44 @@ Base: `/api/enzymes`
 ### GET `/api/enzymes/`
 
 **Tables**: None
+
+---
+
+### GET `/api/enzymes/search`
+
+**Tables**: enzyme_taxonomy, family_stats, enzyme_fastaa
+
+**Columns**:
+- `t`: family, component, family_pid, enzyme_id
+- `e`: enzyme_id, genbank_accession_id, contig_id, library_id
+- `fs`: family, variant_count, component_count, avg_identity
+
+<details>
+<summary>SQL Query</summary>
+
+```sql
+WITH family_stats AS (
+           SELECT
+             t.family,
+             COUNT(DISTINCT e.enzyme_id) as variant_count,
+             COUNT(DISTINCT t.component) FILTER (WHERE t.component IS NOT NULL) as component_count,
+             ROUND(AVG(t.family_pid) FILTER (WHERE t.family_pid IS NOT NULL AND t.family_pid < 100), 1) as avg_identity
+           FROM enzyme_taxonomy t
+           INNER JOIN enzyme_fastaa e ON t.enzyme_id = e.enzyme_id
+           WHERE t.family = $1
+           GROUP BY t.family
+         )
+         SELECT
+           fs.family as family_id,
+           e.genbank_accession_id as centroid_accession,
+           fs.variant_count,
+           fs.component_count,
+           fs.avg_identity
+         FROM family_stats fs
+         INNER JOIN enzyme_taxonomy t ON fs.family = t.family AND (t.family_pid = 100 OR t.family_pid IS NULL)
+         INNER JOIN enzyme_fastaa e ON t.enzyme_id = e.enzyme_id
+```
+</details>
 
 ---
 
