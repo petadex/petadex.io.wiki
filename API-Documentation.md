@@ -6,7 +6,7 @@ This documentation is automatically generated from the route files and shows whi
 
 ---
 
-**Auto-generated**: 2026-02-03
+**Auto-generated**: 2026-02-05
 **Purpose**: Maps API endpoints to database tables/columns to identify breaking changes
 
 ---
@@ -27,6 +27,7 @@ This documentation is automatically generated from the route files and shows whi
 | `/api/enzymes/families/summary` | GET | None |
 | `/api/fastaa/` | GET | with_sra_and_biosample_loc_metadata, fastaa |
 | `/api/fastaa/:accession` | GET | with_sra_and_biosample_loc_metadata, fastaa |
+| `/api/gene-details/locations` | GET | None |
 | `/api/gene-details/:accession/header` | GET | with_sra_and_biosample_loc_metadata |
 | `/api/gene-details/:accession/origin` | GET | with_sra_and_biosample_loc_metadata |
 | `/api/gene-details/:accession/synthesized` | GET | with_sra_metadata |
@@ -37,6 +38,7 @@ This documentation is automatically generated from the route files and shows whi
 | `/api/gene-metadata/by-accession/:accession` | GET | gene_metadata |
 | `/api/pdb/accession/:accession` | GET | pdb_accessions |
 | `/api/pdb/:pdb_id` | GET | pdb_accessions |
+| `/api/plate-data/substrate-comparison` | GET | accession_activity_view, gene_metadata |
 | `/api/plate-data/gene/:gene/average` | GET | plate_data, plate_metadata |
 | `/api/plate-data/gene/:gene` | GET | plate_data |
 | `/api/plate-data/activity/gene/:gene` | GET | plate_activity_view |
@@ -377,6 +379,26 @@ SELECT
 
 Base: `/api/gene-details`
 
+### GET `/api/gene-details/locations`
+
+**Tables**: None
+
+**Columns**:
+- `w`: accession, geo_loc_name_country_calc
+
+<details>
+<summary>SQL Query</summary>
+
+```sql
+SELECT
+          w.accession,
+          COALESCE(
+            NULLIF(NULLIF(w.geo_loc_name_country_calc,
+```
+</details>
+
+---
+
 ### GET `/api/gene-details/:accession/header`
 
 **Parameters**: `accession`
@@ -681,6 +703,44 @@ SELECT pdb_id, accession, technique, relaxed, date_created, date_entered, alignm
 ## PlateData Routes
 
 Base: `/api/plate-data`
+
+### GET `/api/plate-data/substrate-comparison`
+
+**Tables**: accession_activity_view, gene_metadata
+
+**Columns**:
+- `aav`: gene, accession, source, media, timepoint_hours, readout_value
+- `gm`: nickname, gene
+
+<details>
+<summary>SQL Query</summary>
+
+```sql
+SELECT
+        aav.gene,
+        gm.nickname,
+        aav.accession,
+        aav.source,
+        aav.media,
+        aav.timepoint_hours,
+        AVG(aav.readout_value) AS average_readout,
+        COUNT(*) AS sample_count
+      FROM accession_activity_view aav
+      LEFT JOIN gene_metadata gm ON aav.gene = gm.gene
+      WHERE aav.media = ANY($1::text[])
+        AND aav.readout_value IS NOT NULL
+      GROUP BY
+        aav.gene,
+        gm.nickname,
+        aav.accession,
+        aav.source,
+        aav.media,
+        aav.timepoint_hours
+      ORDER BY aav.gene, aav.media, aav.timepoint_hours
+```
+</details>
+
+---
 
 ### GET `/api/plate-data/gene/:gene/average`
 
