@@ -6,7 +6,7 @@ This documentation is automatically generated from the route files and shows whi
 
 ---
 
-**Auto-generated**: 2026-02-05
+**Auto-generated**: 2026-02-07
 **Purpose**: Maps API endpoints to database tables/columns to identify breaking changes
 
 ---
@@ -40,6 +40,7 @@ This documentation is automatically generated from the route files and shows whi
 | `/api/pdb/accession/:accession` | GET | pdb_accessions |
 | `/api/pdb/:pdb_id` | GET | pdb_accessions |
 | `/api/plate-data/substrate-comparison` | GET | accession_activity_view, gene_metadata |
+| `/api/plate-data/substrate-activity` | GET | accession_activity_view, gene_metadata |
 | `/api/plate-data/gene/:gene/average` | GET | plate_data, plate_metadata |
 | `/api/plate-data/gene/:gene` | GET | plate_data |
 | `/api/plate-data/activity/gene/:gene` | GET | plate_activity_view |
@@ -763,6 +764,45 @@ SELECT
         aav.media,
         aav.timepoint_hours,
         AVG(aav.readout_value) AS average_readout,
+        STDDEV_SAMP(aav.readout_value) AS stddev_readout,
+        COUNT(*) AS sample_count
+      FROM accession_activity_view aav
+      LEFT JOIN gene_metadata gm ON aav.gene = gm.gene
+      WHERE aav.media = ANY($1::text[])
+        AND aav.readout_value IS NOT NULL
+      GROUP BY
+        aav.gene,
+        gm.nickname,
+        aav.accession,
+        aav.source,
+        aav.media,
+        aav.timepoint_hours
+      ORDER BY aav.gene, aav.media, aav.timepoint_hours
+```
+</details>
+
+---
+
+### GET `/api/plate-data/substrate-activity`
+
+**Tables**: accession_activity_view, gene_metadata
+
+**Columns**:
+- `aav`: gene, accession, source, media, timepoint_hours, readout_value
+- `gm`: nickname, gene
+
+<details>
+<summary>SQL Query</summary>
+
+```sql
+SELECT
+        aav.gene,
+        gm.nickname,
+        aav.accession,
+        aav.source,
+        aav.media,
+        aav.timepoint_hours,
+        AVG(aav.readout_value) AS average_readout,
         COUNT(*) AS sample_count
       FROM accession_activity_view aav
       LEFT JOIN gene_metadata gm ON aav.gene = gm.gene
@@ -798,6 +838,7 @@ SELECT
 SELECT
         pd.plate,
         AVG(pd.readout_value) as average_readout,
+        STDDEV_SAMP(pd.readout_value) as stddev_readout,
         COUNT(*) as sample_count,
         pd.measurement_type,
         pm.timepoint_hours,
