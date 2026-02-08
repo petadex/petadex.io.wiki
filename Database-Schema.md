@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Sun Feb  1 04:34:05 UTC 2026
+Auto-generated on Sun Feb  8 04:36:47 UTC 2026
 
 
 ## Tables
@@ -30,6 +30,35 @@ Auto-generated on Sun Feb  1 04:34:05 UTC 2026
  | hpath | ARRAY | Yes |  |  |
  | pka | ARRAY | Yes |  |  |
  | pkb | ARRAY | Yes |  |  |
+
+
+### BLAST_NR_METADATA Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | genbank_accession_id | character varying | No |  |  |
+ | organism | text | Yes |  |  |
+ | taxonomy_id | integer | Yes |  |  |
+ | protein_name | text | Yes |  |  |
+ | gene_names | ARRAY | Yes |  |  |
+ | subcellular_location | text | Yes |  |  |
+ | signal_peptide | text | Yes |  |  |
+ | protein_length | integer | Yes |  |  |
+ | function_description | text | Yes |  |  |
+ | lineage | ARRAY | Yes |  |  |
+ | kingdom | text | Yes |  |  |
+ | phylum | text | Yes |  |  |
+ | class | text | Yes |  |  |
+ | order_name | text | Yes |  |  |
+ | family_taxonomy | text | Yes |  |  |
+ | genus | text | Yes |  |  |
+ | species | text | Yes |  |  |
+ | strain | text | Yes |  |  |
+ | isolation_source | text | Yes |  |  |
+ | host | text | Yes |  |  |
+ | date_entered | timestamp without time zone | Yes | now() |  |
 
 
 ### CHROMATOGRAPHY_DATA Table
@@ -557,6 +586,38 @@ Auto-generated on Sun Feb  1 04:34:05 UTC 2026
  | accession | character varying | Yes |  |  |
  | source | character varying | Yes |  |  |
  | synonyms | character varying[] | Yes |  |  |
+
+
+### ENZYME_METADATA_EXPLORER Materialized View
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | enzyme_id | integer | Yes |  |  |
+ | genbank_accession_id | character varying(16) | Yes |  |  |
+ | translated_sequence | text | Yes |  |  |
+ | library_id | character varying | Yes |  |  |
+ | contig_id | integer | Yes |  |  |
+ | orf_start | integer | Yes |  |  |
+ | orf_end | integer | Yes |  |  |
+ | orf_type | smallint | Yes |  |  |
+ | orf_type_description | text | Yes |  |  |
+ | family | integer | Yes |  |  |
+ | family_pid | numeric(4,1) | Yes |  |  |
+ | component | smallint | Yes |  |  |
+ | logan_protein_id | text | Yes |  |  |
+ | logan_nucleotide_accession | text | Yes |  |  |
+ | biosample | text | Yes |  |  |
+ | organism | text | Yes |  |  |
+ | bioproject | text | Yes |  |  |
+ | country | text | Yes |  |  |
+ | continent | text | Yes |  |  |
+ | geographic_location | text | Yes |  |  |
+ | coordinates | geometry | Yes |  |  |
+ | elevation | numeric | Yes |  |  |
+ | biome | text | Yes |  |  |
+ | location_confidence | numeric | Yes |  |  |
 
 
 ### LOGAN_MATCH_NODES_UNIQUE Materialized View
