@@ -6,7 +6,7 @@ This documentation is automatically generated from the route files and shows whi
 
 ---
 
-**Auto-generated**: 2026-02-07
+**Auto-generated**: 2026-02-25
 **Purpose**: Maps API endpoints to database tables/columns to identify breaking changes
 
 ---
@@ -39,8 +39,7 @@ This documentation is automatically generated from the route files and shows whi
 | `/api/gene-metadata/by-accession/:accession` | GET | gene_metadata |
 | `/api/pdb/accession/:accession` | GET | pdb_accessions |
 | `/api/pdb/:pdb_id` | GET | pdb_accessions |
-| `/api/plate-data/substrate-comparison` | GET | accession_activity_view, gene_metadata |
-| `/api/plate-data/substrate-activity` | GET | accession_activity_view, gene_metadata |
+| `/api/plate-data/comparison` | GET | accession_activity_view, gene_metadata |
 | `/api/plate-data/gene/:gene/average` | GET | plate_data, plate_metadata |
 | `/api/plate-data/gene/:gene` | GET | plate_data |
 | `/api/plate-data/activity/gene/:gene` | GET | plate_activity_view |
@@ -744,7 +743,7 @@ SELECT pdb_id, accession, technique, relaxed, date_created, date_entered, alignm
 
 Base: `/api/plate-data`
 
-### GET `/api/plate-data/substrate-comparison`
+### GET `/api/plate-data/comparison`
 
 **Tables**: accession_activity_view, gene_metadata
 
@@ -763,58 +762,16 @@ SELECT
         aav.source,
         aav.media,
         aav.timepoint_hours,
-        AVG(aav.readout_value) AS average_readout,
+        AVG(aav.readout_value)      AS average_readout,
         STDDEV_SAMP(aav.readout_value) AS stddev_readout,
-        COUNT(*) AS sample_count
+        COUNT(*)                    AS sample_count
       FROM accession_activity_view aav
       LEFT JOIN gene_metadata gm ON aav.gene = gm.gene
       WHERE aav.media = ANY($1::text[])
         AND aav.readout_value IS NOT NULL
       GROUP BY
-        aav.gene,
-        gm.nickname,
-        aav.accession,
-        aav.source,
-        aav.media,
-        aav.timepoint_hours
-      ORDER BY aav.gene, aav.media, aav.timepoint_hours
-```
-</details>
-
----
-
-### GET `/api/plate-data/substrate-activity`
-
-**Tables**: accession_activity_view, gene_metadata
-
-**Columns**:
-- `aav`: gene, accession, source, media, timepoint_hours, readout_value
-- `gm`: nickname, gene
-
-<details>
-<summary>SQL Query</summary>
-
-```sql
-SELECT
-        aav.gene,
-        gm.nickname,
-        aav.accession,
-        aav.source,
-        aav.media,
-        aav.timepoint_hours,
-        AVG(aav.readout_value) AS average_readout,
-        COUNT(*) AS sample_count
-      FROM accession_activity_view aav
-      LEFT JOIN gene_metadata gm ON aav.gene = gm.gene
-      WHERE aav.media = ANY($1::text[])
-        AND aav.readout_value IS NOT NULL
-      GROUP BY
-        aav.gene,
-        gm.nickname,
-        aav.accession,
-        aav.source,
-        aav.media,
-        aav.timepoint_hours
+        aav.gene, gm.nickname, aav.accession, aav.source,
+        aav.media, aav.timepoint_hours
       ORDER BY aav.gene, aav.media, aav.timepoint_hours
 ```
 </details>
