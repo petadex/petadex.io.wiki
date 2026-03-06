@@ -6,7 +6,7 @@ This documentation is automatically generated from the route files and shows whi
 
 ---
 
-**Auto-generated**: 2026-03-05
+**Auto-generated**: 2026-03-06
 **Purpose**: Maps API endpoints to database tables/columns to identify breaking changes
 
 ---
@@ -46,6 +46,7 @@ This documentation is automatically generated from the route files and shows whi
 | `/api/plate-data/experiment/:exp_id` | GET | plate_activity_view |
 | `/api/search/` | POST | None |
 | `/api/search/phylo-tree/:family_id` | GET | None |
+| `/api/search/results/:job_id` | GET | None |
 | `/api/search/history` | GET | None |
 | `/api/search/results/:job_id` | GET | None |
 
@@ -943,6 +944,14 @@ Base: `/api/search`
 ### GET `/api/search/phylo-tree/:family_id`
 
 **Parameters**: `family_id`
+
+**Tables**: None
+
+---
+
+### GET `/api/search/results/:job_id`
+
+**Parameters**: `job_id`
 
 **Tables**: None
 
