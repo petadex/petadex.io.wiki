@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Tue Mar  3 16:15:37 UTC 2026
+Auto-generated on Sun Mar  8 04:17:27 UTC 2026
 
 
 ## Tables
@@ -451,6 +451,16 @@ Auto-generated on Tue Mar  3 16:15:37 UTC 2026
  | date_entered | timestamp with time zone | No | now() |  |
 
 
+### PETADEX_LOGAN_FASTAA Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | protein_id | integer | No |  |  |
+ | aa_sequence | text | No |  |  |
+
+
 ### PETADEX_LOGAN_MATCHES Table
 
 **Description:** No description available
@@ -789,6 +799,16 @@ Auto-generated on Tue Mar  3 16:15:37 UTC 2026
  | elevation | numeric | Yes |  |  |
  | biome | text | Yes |  |  |
  | location_confidence | numeric | Yes |  |  |
+
+
+### FAMILY_REPRESENTATIVES Materialized View
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | family_id | integer | Yes |  |  |
+ | sequence | text | Yes |  |  |
 
 
 ### LOGAN_MATCH_NODES_UNIQUE Materialized View
