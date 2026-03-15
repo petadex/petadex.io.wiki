@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Sun Mar  8 04:17:27 UTC 2026
+Auto-generated on Sun Mar 15 04:37:21 UTC 2026
 
 
 ## Tables
@@ -387,36 +387,6 @@ Auto-generated on Sun Mar  8 04:17:27 UTC 2026
  | date_entered | timestamp with time zone | Yes |  |  |
 
 
-### PETADEX_ENZYMES Table
-
-**Description:** No description available
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
- | id | integer | No | nextval('petadex_enzymes_id_seq'::regclass) |  |
- | library | character varying(255) | Yes |  |  |
- | contig | character varying(255) | Yes |  |  |
- | ka_coverage | text | Yes |  |  |
- | component | integer | Yes |  |  |
- | taxonomy | character varying(100) | Yes |  |  |
- | family | integer | Yes |  |  |
- | enzyme | integer | Yes |  |  |
- | genbank_id | character varying(100) | Yes |  |  |
- | orf_number | integer | Yes |  |  |
- | domain_start | integer | Yes |  |  |
- | domain_end | integer | Yes |  |  |
- | domain_name | character varying(255) | Yes |  |  |
- | orf_start | integer | Yes |  |  |
- | orf_end | integer | Yes |  |  |
- | strand | character(1) | Yes |  |  |
- | type | character varying(50) | Yes |  |  |
- | length | integer | Yes |  |  |
- | frame | character varying(10) | Yes |  |  |
- | start_codon | character varying(10) | Yes |  |  |
- | stop_codon | character varying(10) | Yes |  |  |
- | aa_sequence | text | Yes |  |  |
-
-
 ### PETADEX_LOGAN Table
 
 **Description:** This contains all of the enzymes (90% pid centroids) that were discovered from the Logan database and the DIAMOND-hit open reading frames.
@@ -451,14 +421,34 @@ Auto-generated on Sun Mar  8 04:17:27 UTC 2026
  | date_entered | timestamp with time zone | No | now() |  |
 
 
-### PETADEX_LOGAN_FASTAA Table
+### PETADEX_LOGAN_DATA Table
 
 **Description:** No description available
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | protein_id | integer | No |  |  |
- | aa_sequence | text | No |  |  |
+ | library | character varying(255) | Yes |  |  |
+ | contig | integer | Yes |  |  |
+ | ka_coverage | character varying(255) | Yes |  |  |
+ | orf_start | integer | Yes |  |  |
+ | orf_end | integer | Yes |  |  |
+ | orf_type | integer | Yes |  |  |
+ | created_at | timestamp without time zone | Yes | CURRENT_TIMESTAMP |  |
+
+
+### PETADEX_LOGAN_HMMSCAN Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | id | integer | No | nextval('petadex_logan_hmmscan_id_seq'::regclass) |  |
+ | target_name | character varying(255) | Yes |  |  |
+ | query_name | character varying(255) | Yes |  |  |
+ | full_seq_evalue | character varying(255) | Yes |  |  |
+ | best1_domain_evalue | character varying(255) | Yes |  |  |
+ | created_at | timestamp without time zone | Yes | CURRENT_TIMESTAMP |  |
 
 
 ### PETADEX_LOGAN_MATCHES Table
@@ -769,6 +759,19 @@ Auto-generated on Sun Mar  8 04:17:27 UTC 2026
  | synonyms | character varying[] | Yes |  |  |
 
 
+### ENZYME_FAMILY_SUMMARY Materialized View
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | family_id | integer | Yes |  |  |
+ | centroid_accession | character varying(16) | Yes |  |  |
+ | variant_count | bigint | Yes |  |  |
+ | component_count | bigint | Yes |  |  |
+ | avg_identity | numeric | Yes |  |  |
+
+
 ### ENZYME_METADATA_EXPLORER Materialized View
 
 **Description:** No description available
@@ -799,6 +802,18 @@ Auto-generated on Sun Mar  8 04:17:27 UTC 2026
  | elevation | numeric | Yes |  |  |
  | biome | text | Yes |  |  |
  | location_confidence | numeric | Yes |  |  |
+
+
+### ENZYME_STATS_OVERVIEW Materialized View
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | total_enzymes | bigint | Yes |  |  |
+ | total_families | bigint | Yes |  |  |
+ | total_components | bigint | Yes |  |  |
+ | total_variants | bigint | Yes |  |  |
 
 
 ### FAMILY_REPRESENTATIVES Materialized View
