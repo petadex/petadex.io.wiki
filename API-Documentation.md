@@ -6,7 +6,7 @@ This documentation is automatically generated from the route files and shows whi
 
 ---
 
-**Auto-generated**: 2026-03-09
+**Auto-generated**: 2026-03-20
 **Purpose**: Maps API endpoints to database tables/columns to identify breaking changes
 
 ---
@@ -17,6 +17,7 @@ This documentation is automatically generated from the route files and shows whi
 |----------|--------|--------|
 | `/api/aa-seq-features/` | GET | aa_seq_features |
 | `/api/aa-seq-features/:accession` | GET | aa_seq_features |
+| `/api/atlas/umap` | GET | family_atlas |
 | `/api/enzymes/` | GET | None |
 | `/api/enzymes/search` | GET | enzyme_taxonomy, family_stats, enzyme_fastaa |
 | `/api/enzymes/:enzyme_id` | GET | enzyme_fastaa, enzyme_taxonomy |
@@ -86,6 +87,24 @@ SELECT * FROM aa_seq_features ORDER BY accession ASC
 
 ```sql
 SELECT * FROM aa_seq_features WHERE accession = $1
+```
+</details>
+
+---
+
+## Atlas Routes
+
+Base: `/api/atlas`
+
+### GET `/api/atlas/umap`
+
+**Tables**: family_atlas
+
+<details>
+<summary>SQL Query</summary>
+
+```sql
+SELECT family_id, umap_x, umap_y, family_size FROM family_atlas
 ```
 </details>
 
