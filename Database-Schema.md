@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Sun Mar 15 04:37:21 UTC 2026
+Auto-generated on Sun Mar 22 04:25:15 UTC 2026
 
 
 ## Tables
@@ -235,6 +235,18 @@ Auto-generated on Sun Mar 15 04:37:21 UTC 2026
  | date_entered | timestamp with time zone | Yes | now() |  |
 
 
+### FAMILY_UMAP_COORDINATES Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | family_id | integer | No |  |  |
+ | umap_x | double precision | No |  |  |
+ | umap_y | double precision | No |  |  |
+ | family_size | integer | No |  |  |
+
+
 ### FASTAA Table
 
 **Description:** Primary table for storing biological amino acid sequence data of wildtype and mutant enzymes.
@@ -393,6 +405,35 @@ Auto-generated on Sun Mar 15 04:37:21 UTC 2026
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
+ | protein_id | integer | No |  | primary.key                                                                                                                               +
+                                                                                                                                                                            +
+ A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
+ | library_id | text | No |  | foreign.key                                                                                                                                  +
+                                                                                                                                                                            +
+ The SRA library that contains the assembled contig from Logan. |
+ | contig_id | bigint | No |  | foreign.key                                                                                                                                 +
+                                                                                                                                                                            +
+ The assembled contig from Logan that contains the open reading frame. |
+ | orf_start | integer | No |  | The start nucleotide of the open reading frame. If the ORF is partial, where the start codon is missing, then the orf_start is 0, 1 or 2. |
+ | orf_end | integer | No |  | The end nucleotide of the open reading frame. |
+ | orf_type | smallint | No |  | Describes the completeness of the ORF.                                                                                                     +
+ 0 = complete + positive sense                                                                                                                                              +
+ 1 = 5' partial + positive sense                                                                                                                                            +
+ 2 = 3' partial + positive sense                                                                                                                                            +
+ 3 = 5' and 3' partial + positive sense                                                                                                                                     +
+ 4 = complete + negative sense                                                                                                                                              +
+ 5 = 5' partial + negative sense                                                                                                                                            +
+ 6 = 3' partial + negative sense                                                                                                                                            +
+ 7 = 5' and 3' partial + negative sense |
+ | created_at | timestamp with time zone | No | now() | Automatically sets the timestamp of the entry. |
+
+
+### PETADEX_LOGAN-SAVE Table
+
+**Description:** This contains all of the enzymes (90% pid centroids) that were discovered from the Logan database and the DIAMOND-hit open reading frames.
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
  | insdc_database | smallint | No |  | The International Nucleotide Sequence Database Collaboration (INSDC) source database.                                                +
  SRR = 0                                                                                                                                                                    +
  DRR = 1                                                                                                                                                                    +
@@ -419,22 +460,6 @@ Auto-generated on Sun Mar 15 04:37:21 UTC 2026
                                                                                                                                                                             +
  A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
  | date_entered | timestamp with time zone | No | now() |  |
-
-
-### PETADEX_LOGAN_DATA Table
-
-**Description:** No description available
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
- | protein_id | integer | No |  |  |
- | library | character varying(255) | Yes |  |  |
- | contig | integer | Yes |  |  |
- | ka_coverage | character varying(255) | Yes |  |  |
- | orf_start | integer | Yes |  |  |
- | orf_end | integer | Yes |  |  |
- | orf_type | integer | Yes |  |  |
- | created_at | timestamp without time zone | Yes | CURRENT_TIMESTAMP |  |
 
 
 ### PETADEX_LOGAN_HMMSCAN Table
@@ -814,6 +839,18 @@ Auto-generated on Sun Mar 15 04:37:21 UTC 2026
  | total_families | bigint | Yes |  |  |
  | total_components | bigint | Yes |  |  |
  | total_variants | bigint | Yes |  |  |
+
+
+### FAMILY_ATLAS Materialized View
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | family_id | integer | Yes |  |  |
+ | umap_x | double precision | Yes |  |  |
+ | umap_y | double precision | Yes |  |  |
+ | family_size | integer | Yes |  |  |
 
 
 ### FAMILY_REPRESENTATIVES Materialized View
