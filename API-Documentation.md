@@ -6,7 +6,7 @@ This documentation is automatically generated from the route files and shows whi
 
 ---
 
-**Auto-generated**: 2026-03-20
+**Auto-generated**: 2026-03-23
 **Purpose**: Maps API endpoints to database tables/columns to identify breaking changes
 
 ---
@@ -25,7 +25,7 @@ This documentation is automatically generated from the route files and shows whi
 | `/api/enzymes/:enzyme_id/variants` | GET | variant_dictionary |
 | `/api/enzymes/family/:family_id` | GET | enzyme_fastaa, enzyme_taxonomy |
 | `/api/enzymes/component/:component_id` | GET | enzyme_fastaa, enzyme_taxonomy |
-| `/api/enzymes/stats/overview` | GET | enzyme_fastaa, enzyme_taxonomy, variant_dictionary |
+| `/api/enzymes/stats/overview` | GET | enzyme_stats_overview |
 | `/api/enzymes/families/summary` | GET | None |
 | `/api/fastaa/` | GET | with_sra_and_biosample_loc_metadata, fastaa |
 | `/api/fastaa/:accession` | GET | with_sra_and_biosample_loc_metadata, fastaa |
@@ -326,25 +326,16 @@ SELECT
 
 ### GET `/api/enzymes/stats/overview`
 
-**Tables**: enzyme_fastaa, enzyme_taxonomy, variant_dictionary
+**Tables**: enzyme_stats_overview
 
 **Columns**:
-- `e`: enzyme_id
-- `t`: family, component, enzyme_id
-- `v`: variant_id, enzyme_id
+- `enzyme_stats_overview`: *
 
 <details>
 <summary>SQL Query</summary>
 
 ```sql
-SELECT
-        COUNT(DISTINCT e.enzyme_id) as total_enzymes,
-        COUNT(DISTINCT t.family) as total_families,
-        COUNT(DISTINCT t.component) as total_components,
-        COUNT(DISTINCT v.variant_id) as total_variants
-      FROM enzyme_fastaa e
-      LEFT JOIN enzyme_taxonomy t ON e.enzyme_id = t.enzyme_id
-      LEFT JOIN variant_dictionary v ON e.enzyme_id = v.enzyme_id
+SELECT * FROM enzyme_stats_overview LIMIT 1
 ```
 </details>
 
