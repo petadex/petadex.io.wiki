@@ -104,7 +104,9 @@ Base: `/api/atlas`
 <summary>SQL Query</summary>
 
 ```sql
-SELECT family_id, umap_x, umap_y, family_size FROM family_atlas
+SELECT family_id, umap_x, umap_y, family_size,
+              organism, taxonomy, country
+       FROM family_atlas
 ```
 </details>
 
