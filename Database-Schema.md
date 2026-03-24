@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Sun Mar 22 04:25:15 UTC 2026
+Auto-generated on Tue Mar 24 19:47:49 UTC 2026
 
 
 ## Tables
@@ -348,6 +348,22 @@ Auto-generated on Sun Mar 22 04:25:15 UTC 2026
  | enzyme | real | Yes |  |  |
  | mutant | real | Yes |  |  |
  | nucleotide_accession | text | Yes |  |  |
+
+
+### NCBI_METADATA Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | protein_id | integer | No |  |  |
+ | genbank_accession_id | text | No |  |  |
+ | definition | text | Yes |  |  |
+ | organism | text | Yes |  |  |
+ | taxonomy | text | Yes |  |  |
+ | journal | text | Yes |  |  |
+ | collection_date | text | Yes |  |  |
+ | country | text | Yes |  |  |
 
 
 ### NICKNAMES_LIST Table
@@ -851,6 +867,13 @@ Auto-generated on Sun Mar 22 04:25:15 UTC 2026
  | umap_x | double precision | Yes |  |  |
  | umap_y | double precision | Yes |  |  |
  | family_size | integer | Yes |  |  |
+ | genbank_accession_id | text | Yes |  |  |
+ | definition | text | Yes |  |  |
+ | organism | text | Yes |  |  |
+ | taxonomy | text | Yes |  |  |
+ | journal | text | Yes |  |  |
+ | collection_date | text | Yes |  |  |
+ | country | text | Yes |  |  |
 
 
 ### FAMILY_REPRESENTATIVES Materialized View
@@ -860,6 +883,7 @@ Auto-generated on Sun Mar 22 04:25:15 UTC 2026
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | family_id | integer | Yes |  |  |
+ | accession | character varying(16) | Yes |  |  |
  | sequence | text | Yes |  |  |
 
 
