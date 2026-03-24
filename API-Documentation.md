@@ -6,7 +6,7 @@ This documentation is automatically generated from the route files and shows whi
 
 ---
 
-**Auto-generated**: 2026-03-23
+**Auto-generated**: 2026-03-24
 **Purpose**: Maps API endpoints to database tables/columns to identify breaking changes
 
 ---
@@ -17,7 +17,7 @@ This documentation is automatically generated from the route files and shows whi
 |----------|--------|--------|
 | `/api/aa-seq-features/` | GET | aa_seq_features |
 | `/api/aa-seq-features/:accession` | GET | aa_seq_features |
-| `/api/atlas/umap` | GET | family_atlas |
+| `/api/atlas/umap` | GET | family_atlas, enzyme_taxonomy |
 | `/api/enzymes/` | GET | None |
 | `/api/enzymes/search` | GET | enzyme_taxonomy, family_stats, enzyme_fastaa |
 | `/api/enzymes/:enzyme_id` | GET | enzyme_fastaa, enzyme_taxonomy |
@@ -98,15 +98,23 @@ Base: `/api/atlas`
 
 ### GET `/api/atlas/umap`
 
-**Tables**: family_atlas
+**Tables**: family_atlas, enzyme_taxonomy
+
+**Columns**:
+- `fa`: family_id, umap_x, umap_y, family_size, organism, taxonomy, country
+- `et`: component, family
 
 <details>
 <summary>SQL Query</summary>
 
 ```sql
-SELECT family_id, umap_x, umap_y, family_size,
-              organism, taxonomy, country
-       FROM family_atlas
+SELECT fa.family_id, fa.umap_x, fa.umap_y, fa.family_size,
+              fa.organism, fa.taxonomy, fa.country,
+              MIN(et.component) AS component
+       FROM family_atlas fa
+       LEFT JOIN enzyme_taxonomy et ON et.family = fa.family_id
+       GROUP BY fa.family_id, fa.umap_x, fa.umap_y, fa.family_size,
+                fa.organism, fa.taxonomy, fa.country
 ```
 </details>
 
