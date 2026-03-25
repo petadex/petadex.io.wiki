@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Tue Mar 24 19:47:49 UTC 2026
+Auto-generated on Wed Mar 25 02:19:43 UTC 2026
 
 
 ## Tables
@@ -67,14 +67,12 @@ Auto-generated on Tue Mar 24 19:47:49 UTC 2026
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | chromatogram_id | character varying(7) | No |  | Accession that refers to the chromatogram / chromatography run. Has two letters that refers to the assay name and 5 letters that refers to the individual chromatograph in the assay.+
- ex. HC00001 for the first run of the Halo Chromatography assay |
+ | chromatogram_id | character varying(7) | No |  | Accession that refers to the chromatogram / chromatography run. Has two letters that refers to the assay name and 5 letters that refers to the individual chromatograph in the assay. ex. HC00001 for the first run of the Halo Chromatography assay |
  | retention_time_minutes | ARRAY | Yes |  | The outputted retention time in minutes. |
  | relative_intensity | ARRAY | Yes |  | The outputted relative intensity for each given retention timepoint. |
  | gene_id | text | Yes |  | The gene of the protein that is being expressed. Refers to "gene_metadata" |
  | plasmid_id | text | Yes |  | Refers to the plasmid the gene was cloned into |
- | experimental_condition_id | text | Yes |  | The conditions that the reaction took place in.                                                                                                                                           +
- Refers to 'experimental_conditions' |
+ | experimental_condition_id | text | Yes |  | The conditions that the reaction took place in. Refers to 'experimental_conditions' |
  | methods | text | Yes |  | Refers to 'experimental_methods' |
  | exp_id | character varying | Yes |  | Refers to 'experiment_metadata' |
  | operator | text | Yes |  | Who was in charge of the plate |
@@ -102,12 +100,8 @@ Auto-generated on Tue Mar 24 19:47:49 UTC 2026
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | docking_job_id | character varying(12) | No |  | primary.key + foreign.key+
-                                                                             +
- Refers to 'docking_data'. |
- | conformation | real | No |  | primary.key                                 +
-                                                                             +
- The number of the conformation within the outputted docking pdbqt. |
+ | docking_job_id | character varying(12) | No |  | primary.key + foreign.key  Refers to 'docking_data'. |
+ | conformation | real | No |  | primary.key  The number of the conformation within the outputted docking pdbqt. |
  | spatial_properties | ARRAY | Yes |  |  |
  | binding_energy | real | Yes |  |  |
  | properties_script | text | Yes |  |  |
@@ -155,30 +149,14 @@ Auto-generated on Tue Mar 24 19:47:49 UTC 2026
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | enzyme_id | integer | No |  | primary.key                                                                                                                                                                                                                                +
-                                                                                                                                                                                                                                                                            +
- Enzymes are the PETadex sequences amino acid sequences clustered to 90%. The sequences that compose an 'enzyme' cluster are called 'variants'. The 'variant' that is the 90% clustering centroid is the 'enzyme' representative and is given a unique numeric identifier. |
- | contig_id | integer | Yes |  | foreign.key                                                                                                                                                                                                                               +
-                                                                                                                                                                                                                                                                            +
- The assembled contig from Logan that contains the open reading frame. |
+ | enzyme_id | integer | No |  | primary.key  Enzymes are the PETadex sequences amino acid sequences clustered to 90%. The sequences that compose an 'enzyme' cluster are called 'variants'. The 'variant' that is the 90% clustering centroid is the 'enzyme' representative and is given a unique numeric identifier. |
+ | contig_id | integer | Yes |  | foreign.key  The assembled contig from Logan that contains the open reading frame. |
  | orf_start | integer | Yes |  | The start nucleotide of the open reading frame. If the ORF is partial, where the start codon is missing, then the orf_start is 0. |
  | orf_end | integer | Yes |  | The end nucleotide of the open reading frame. If the ORF is partial, where the stop codon is missing, then the orf_end is -1. |
  | translated_sequence | text | Yes |  | The nucleotide sequence of the open reading frame translated into amino acids. |
- | genbank_accession_id | character varying(16) | Yes |  | foreign.key                                                                                                                                                                                                      +
-                                                                                                                                                                                                                                                                            +
- The genbank protein accession from PETadex NR. |
- | orf_type | smallint | Yes |  | Describes the completeness of the ORF.                                                                                                                                                                                                    +
- 0 = complete + positive sense                                                                                                                                                                                                                                              +
- 1 = 5' partial + positive sense                                                                                                                                                                                                                                            +
- 2 = 3' partial + positive sense                                                                                                                                                                                                                                            +
- 3 = 5' and 3' partial + positive sense                                                                                                                                                                                                                                     +
- 4 = complete + negative sense                                                                                                                                                                                                                                              +
- 5 = 5' partial + negative sense                                                                                                                                                                                                                                            +
- 6 = 3' partial + negative sense                                                                                                                                                                                                                                            +
- 7 = 5' and 3' partial + negative sense |
- | library_id | character varying | Yes |  | foreign.key                                                                                                                                                                                                                    +
-                                                                                                                                                                                                                                                                            +
- The SRA library that contains the assembled contig from Logan. |
+ | genbank_accession_id | character varying(16) | Yes |  | foreign.key  The genbank protein accession from PETadex NR. |
+ | orf_type | smallint | Yes |  | Describes the completeness of the ORF. 0 = complete + positive sense 1 = 5' partial + positive sense 2 = 3' partial + positive sense 3 = 5' and 3' partial + positive sense 4 = complete + negative sense 5 = 5' partial + negative sense 6 = 3' partial + negative sense 7 = 5' and 3' partial + negative sense |
+ | library_id | character varying | Yes |  | foreign.key  The SRA library that contains the assembled contig from Logan. |
 
 
 ### ENZYME_TAXONOMY Table
@@ -187,12 +165,11 @@ Auto-generated on Tue Mar 24 19:47:49 UTC 2026
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | enzyme_id | integer | No |  | primary.key                                                                                                                                                                                                                                +
-                                                                                                                                                                                                                                                                            +
- Enzymes are the PETadex sequences amino acid sequences clustered to 90%. The sequences that compose an 'enzyme' cluster are called 'variants'. The 'variant' that is the 90% clustering centroid is the 'enzyme' representative and is given a unique numeric identifier. |
+ | enzyme_id | integer | No |  | primary.key  Enzymes are the PETadex sequences amino acid sequences clustered to 90%. The sequences that compose an 'enzyme' cluster are called 'variants'. The 'variant' that is the 90% clustering centroid is the 'enzyme' representative and is given a unique numeric identifier. |
  | family | integer | Yes |  | Families are the 'enzyme' amino acid sequences clustered to 30%. The 'enzyme' that is the 90% clustering centroid is the 'family' representative and is given a unique numeric identifier. |
  | family_pid | numeric | Yes |  | The amino acid full length percentage identity to the 'family' representative. The 'family' representative has a percentage identity of 100.0%. |
  | component | smallint | Yes |  |  |
+ | cath_domain | text | Yes |  |  |
 
 
 ### EXPERIMENT_METADATA Table
@@ -215,19 +192,11 @@ Auto-generated on Tue Mar 24 19:47:49 UTC 2026
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | experimental_condition_id | character varying(8) | No |  | primary.key                                                                     +
- The conditions that dictate the activity of a given construct within an experiment.                                                          +
- ex. CND00001 |
- | substrates | ARRAY | Yes |  | foreign.key for substrate_metadata                                                                           +
- A list of the substrates present within the experimental conditions.                                                                         +
- ex. {bhet,mhet} |
- | substrate_molarities | ARRAY | Yes |  | A list of the molar concentrations of the substrates with the same order as the column 'substrates'+
- ex. {0.0125, 0.0025} |
- | inhibitors | ARRAY | Yes |  | foreign.key for inhibitor_metadata                                                                           +
- A list of the inhibitors present within the experimental conditions.                                                                         +
- ex. {benzamidine, chlorogenic_acid} |
- | inhibitor_molaries | ARRAY | Yes |  | A list of the molar concentrations of the inhibitors with the same order as the column 'inhibitors'  +
- ex. {0.0125, 0.0025} |
+ | experimental_condition_id | character varying(8) | No |  | primary.key The conditions that dictate the activity of a given construct within an experiment. ex. CND00001 |
+ | substrates | ARRAY | Yes |  | foreign.key for substrate_metadata A list of the substrates present within the experimental conditions. ex. {bhet,mhet} |
+ | substrate_molarities | ARRAY | Yes |  | A list of the molar concentrations of the substrates with the same order as the column 'substrates' ex. {0.0125, 0.0025} |
+ | inhibitors | ARRAY | Yes |  | foreign.key for inhibitor_metadata A list of the inhibitors present within the experimental conditions. ex. {benzamidine, chlorogenic_acid} |
+ | inhibitor_molaries | ARRAY | Yes |  | A list of the molar concentrations of the inhibitors with the same order as the column 'inhibitors' ex. {0.0125, 0.0025} |
  | ph | real | Yes |  |  |
  | temp_celsius | real | Yes |  |  |
  | is_purified_protein | boolean | Yes |  |  |
@@ -392,11 +361,9 @@ Auto-generated on Tue Mar 24 19:47:49 UTC 2026
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | pdb_id | character varying | No |  | Accession for the pdb | follows the format of two letters for technique, 8 digits for the batch, then _ and then the rank of the model+
- ex. CF00000001_1 |
+ | pdb_id | character varying | No |  | Accession for the pdb | follows the format of two letters for technique, 8 digits for the batch, then _ and then the rank of the model ex. CF00000001_1 |
  | accession | character varying | Yes |  | accession of the aa sequence | refers to fastaa |
- | technique | character varying | Yes |  | The technique / model used to generate the structure                                                                              +
- ex. X-ray crystallography or AlphaFold3 |
+ | technique | character varying | Yes |  | The technique / model used to generate the structure ex. X-ray crystallography or AlphaFold3 |
  | relaxed | boolean | Yes |  | Relaxation of side chains to reduce steric clashes |
  | date_created | timestamp with time zone | Yes |  |  |
  | date_entered | timestamp with time zone | No | now() |  |
@@ -421,26 +388,12 @@ Auto-generated on Tue Mar 24 19:47:49 UTC 2026
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | protein_id | integer | No |  | primary.key                                                                                                                               +
-                                                                                                                                                                            +
- A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
- | library_id | text | No |  | foreign.key                                                                                                                                  +
-                                                                                                                                                                            +
- The SRA library that contains the assembled contig from Logan. |
- | contig_id | bigint | No |  | foreign.key                                                                                                                                 +
-                                                                                                                                                                            +
- The assembled contig from Logan that contains the open reading frame. |
+ | protein_id | integer | No |  | primary.key  A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
+ | library_id | text | No |  | foreign.key  The SRA library that contains the assembled contig from Logan. |
+ | contig_id | bigint | No |  | foreign.key  The assembled contig from Logan that contains the open reading frame. |
  | orf_start | integer | No |  | The start nucleotide of the open reading frame. If the ORF is partial, where the start codon is missing, then the orf_start is 0, 1 or 2. |
  | orf_end | integer | No |  | The end nucleotide of the open reading frame. |
- | orf_type | smallint | No |  | Describes the completeness of the ORF.                                                                                                     +
- 0 = complete + positive sense                                                                                                                                              +
- 1 = 5' partial + positive sense                                                                                                                                            +
- 2 = 3' partial + positive sense                                                                                                                                            +
- 3 = 5' and 3' partial + positive sense                                                                                                                                     +
- 4 = complete + negative sense                                                                                                                                              +
- 5 = 5' partial + negative sense                                                                                                                                            +
- 6 = 3' partial + negative sense                                                                                                                                            +
- 7 = 5' and 3' partial + negative sense |
+ | orf_type | smallint | No |  | Describes the completeness of the ORF. 0 = complete + positive sense 1 = 5' partial + positive sense 2 = 3' partial + positive sense 3 = 5' and 3' partial + positive sense 4 = complete + negative sense 5 = 5' partial + negative sense 6 = 3' partial + negative sense 7 = 5' and 3' partial + negative sense |
  | created_at | timestamp with time zone | No | now() | Automatically sets the timestamp of the entry. |
 
 
@@ -450,31 +403,13 @@ Auto-generated on Tue Mar 24 19:47:49 UTC 2026
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | insdc_database | smallint | No |  | The International Nucleotide Sequence Database Collaboration (INSDC) source database.                                                +
- SRR = 0                                                                                                                                                                    +
- DRR = 1                                                                                                                                                                    +
- ERR = 2                                                                                                                                                                    +
-  |
- | library_id | integer | No |  | foreign.key                                                                                                                               +
-                                                                                                                                                                            +
- The SRA library that contains the assembled contig from Logan. |
- | contig_id | integer | No |  | foreign.key                                                                                                                                +
-                                                                                                                                                                            +
- The assembled contig from Logan that contains the open reading frame. |
+ | insdc_database | smallint | No |  | The International Nucleotide Sequence Database Collaboration (INSDC) source database. SRR = 0 DRR = 1 ERR = 2  |
+ | library_id | integer | No |  | foreign.key  The SRA library that contains the assembled contig from Logan. |
+ | contig_id | integer | No |  | foreign.key  The assembled contig from Logan that contains the open reading frame. |
  | orf_start | integer | No |  | The start nucleotide of the open reading frame. If the ORF is partial, where the start codon is missing, then the orf_start is 0, 1 or 2. |
  | orf_end | integer | No |  | The end nucleotide of the open reading frame. If the ORF is partial, where the stop codon is missing, then the orf_end is -1. |
- | orf_type | smallint | No |  | Describes the completeness of the ORF.                                                                                                     +
- 0 = complete + positive sense                                                                                                                                              +
- 1 = 5' partial + positive sense                                                                                                                                            +
- 2 = 3' partial + positive sense                                                                                                                                            +
- 3 = 5' and 3' partial + positive sense                                                                                                                                     +
- 4 = complete + negative sense                                                                                                                                              +
- 5 = 5' partial + negative sense                                                                                                                                            +
- 6 = 3' partial + negative sense                                                                                                                                            +
- 7 = 5' and 3' partial + negative sense |
- | protein_id | integer | No |  | primary.key                                                                                                                               +
-                                                                                                                                                                            +
- A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
+ | orf_type | smallint | No |  | Describes the completeness of the ORF. 0 = complete + positive sense 1 = 5' partial + positive sense 2 = 3' partial + positive sense 3 = 5' and 3' partial + positive sense 4 = complete + negative sense 5 = 5' partial + negative sense 6 = 3' partial + negative sense 7 = 5' and 3' partial + negative sense |
+ | protein_id | integer | No |  | primary.key  A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
  | date_entered | timestamp with time zone | No | now() |  |
 
 
@@ -510,12 +445,8 @@ Auto-generated on Tue Mar 24 19:47:49 UTC 2026
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | protein_id | integer | No |  | primary.key                                                                        +
-                                                                                                                     +
- A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
- | genbank_accession_id | character varying(16) | No |  | foreign.key                                                +
-                                                                                                                     +
- The genbank protein accession from PETadex NR. |
+ | protein_id | integer | No |  | primary.key  A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
+ | genbank_accession_id | character varying(16) | No |  | foreign.key  The genbank protein accession from PETadex NR. |
  | date_entered | timestamp with time zone | No | now() |  |
 
 
@@ -525,9 +456,7 @@ Auto-generated on Tue Mar 24 19:47:49 UTC 2026
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | protein_id | integer | No |  | primary.key                                                                                                                                                              +
-                                                                                                                                                                                                           +
- A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
+ | protein_id | integer | No |  | primary.key  A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
  | wildtype_protein_id | ARRAY | Yes |  | The natural protein sequences that the synthetic protein was derived from. The first listed protein is the amino acid sequence that the genotype is applied to. |
  | genotype | text | No |  | HGVS nomenclature describing changes applied to a natural amino acid sequence to produce the synthetic protein amino acid sequence. |
  | genotype_description | text | No |  | Brief description of the genotype / mutations made to the natural amino acid sequence. |
@@ -585,9 +514,7 @@ Auto-generated on Tue Mar 24 19:47:49 UTC 2026
  | id | integer | No | nextval('predicted_signal_sequence_id_seq'::regclass) |  |
  | accession | text | Yes |  | Unique accession of the sequence |
  | organism | text | Yes |  | Organism type selected in SignalP 6.0 to guide prediction (Eukarya/Other) |
- | signal | text | Yes |  | Type of signal sequence predited by SignalP 6.0                                   +
- Possible signal for "Eukarya": SP(Sec/SPI), OTHER                                                            +
- Possible signal for "Other": SP(Sec/SPI), LIPO(Sec/SPII), TAT(Tat/SPI), TATLIPO(Tat/SPII), PILIN(Sec/SPIII) |
+ | signal | text | Yes |  | Type of signal sequence predited by SignalP 6.0 Possible signal for "Eukarya": SP(Sec/SPI), OTHER Possible signal for "Other": SP(Sec/SPI), LIPO(Sec/SPII), TAT(Tat/SPI), TATLIPO(Tat/SPII), PILIN(Sec/SPIII) |
  | cleave_after | text | Yes |  | The site after which cleavage occurs |
  | p(signal) | double precision | Yes |  | Probability of the predicted signal type |
  | p(cleavage) | double precision | Yes |  | Probability of the predicted cleavage site |
@@ -601,9 +528,7 @@ Auto-generated on Tue Mar 24 19:47:49 UTC 2026
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | protein_id | integer | No |  | primary.key                                                                           +
-                                                                                                                        +
- A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
+ | protein_id | integer | No |  | primary.key  A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
  | translated_sequence | text | No |  | The nucleotide sequence of the open reading frame translated into amino acids. |
 
 
@@ -613,12 +538,8 @@ Auto-generated on Tue Mar 24 19:47:49 UTC 2026
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | protein_id | integer | No |  | primary.key                                                                        +
-                                                                                                                     +
- A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
- | source_database | smallint | No |  | The source database that was used for the homology search.                   +
- 0 = BlastNR                                                                                                         +
- 1 = Logan 1.0 |
+ | protein_id | integer | No |  | primary.key  A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
+ | source_database | smallint | No |  | The source database that was used for the homology search. 0 = BlastNR 1 = Logan 1.0 |
 
 
 ### PROTEIN_TAXONOMY Table
@@ -627,9 +548,7 @@ Auto-generated on Tue Mar 24 19:47:49 UTC 2026
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | protein_id | integer | No |  | primary.key                                                                        +
-                                                                                                                     +
- A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
+ | protein_id | integer | No |  | primary.key  A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
  | component | smallint | Yes |  |  |
  | family | integer | Yes |  |  |
  | family_pid | numeric | Yes |  |  |
@@ -668,11 +587,9 @@ Auto-generated on Tue Mar 24 19:47:49 UTC 2026
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | construct_id | integer | No | nextval('construct_id_seq'::regclass) | Primary key.                                                                                                                                                                                                                            +
- Unique identifier for plasmids cloned with the genes of synthetic proteins. The identifier is an integer. |
+ | construct_id | integer | No | nextval('construct_id_seq'::regclass) | Primary key. Unique identifier for plasmids cloned with the genes of synthetic proteins. The identifier is an integer. |
  | plasmid | character varying | Yes |  | The name of the plasmid backbone that the gene for the synthetic protein was cloned into.  |
- | protein_id | integer | Yes |  | Foreign key to table "protein_sources".                                                                                                                                                                                                                                       +
- The protein that corresponds to the translated open reading frame of the plasmid. |
+ | protein_id | integer | Yes |  | Foreign key to table "protein_sources". The protein that corresponds to the translated open reading frame of the plasmid. |
  | codon_optimized_organism | character varying | Yes |  | The organism that the gene of the synthetic protein was optimized for. |
  | nt_gene_orf | character varying | Yes |  | The main nucleotide sequence of the open reading frame of the plasmid. This is the reverse translated sequence of the synthetic protein. The nucleotide sequence may include a portion of the backbone if that sequence is present within the open reading frame. |
  | date_entered | timestamp with time zone | Yes | now() | Automatically enters the current date. |
@@ -749,17 +666,13 @@ Auto-generated on Tue Mar 24 19:47:49 UTC 2026
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | well_id | integer | No | nextval('well_id_seq'::regclass) | Primary key.                                                                                 +
- A unique identifier for the measurement taken/calculated from a plate assay. |
- | construct_id | integer | No |  | Foreign key to table "synthesized_constructs".                                                                          +
- Unique identifier for plasmids cloned with the genes of synthetic proteins. |
- | plate_id | character varying(7) | No |  | Foreign key to table "plate_metadata".                                                                         +
- The unique identifier for a plate measurement at a give time. |
+ | well_id | integer | No | nextval('well_id_seq'::regclass) | Primary key. A unique identifier for the measurement taken/calculated from a plate assay. |
+ | construct_id | integer | No |  | Foreign key to table "synthesized_constructs". Unique identifier for plasmids cloned with the genes of synthetic proteins. |
+ | plate_id | character varying(7) | No |  | Foreign key to table "plate_metadata". The unique identifier for a plate measurement at a give time. |
  | column | integer | Yes |  | The physical column of the well within the plate. |
  | row | integer | Yes |  | The physical row of the well within the plate. |
  | readout_value | real | No |  | The measured value of the given well. The datatype being measured is held in the column "readout_type". |
- | readout_type | character varying | No |  | The type of data that is being measured, specifying any modifications made to the data.                       +
- ex. melting temperature |
+ | readout_type | character varying | No |  | The type of data that is being measured, specifying any modifications made to the data. ex. melting temperature |
  | modification_script | character varying | Yes |  | The script used to modify the measurement, held within the GitHub repository "petadex/root/scripts". |
  | date_entered | timestamp with time zone | No | now() | Automatically enters the current date. |
 
