@@ -6,7 +6,7 @@ This documentation is automatically generated from the route files and shows whi
 
 ---
 
-**Auto-generated**: 2026-03-24
+**Auto-generated**: 2026-03-25
 **Purpose**: Maps API endpoints to database tables/columns to identify breaking changes
 
 ---
@@ -27,6 +27,10 @@ This documentation is automatically generated from the route files and shows whi
 | `/api/enzymes/component/:component_id` | GET | enzyme_fastaa, enzyme_taxonomy |
 | `/api/enzymes/stats/overview` | GET | enzyme_stats_overview |
 | `/api/enzymes/families/summary` | GET | None |
+| `/api/family/:familyId` | GET | enzyme_taxonomy, family_stats, enzyme_fastaa |
+| `/api/family/:familyId/members` | GET | enzyme_fastaa, enzyme_taxonomy |
+| `/api/family/:familyId/umap` | GET | family_atlas, enzyme_taxonomy |
+| `/api/family/:familyId/tree` | GET | None |
 | `/api/fastaa/` | GET | with_sra_and_biosample_loc_metadata, fastaa |
 | `/api/fastaa/:accession` | GET | with_sra_and_biosample_loc_metadata, fastaa |
 | `/api/gene-details/locations` | GET | None |
@@ -355,6 +359,120 @@ SELECT * FROM enzyme_stats_overview LIMIT 1
 ---
 
 ### GET `/api/enzymes/families/summary`
+
+**Tables**: None
+
+---
+
+## Family Routes
+
+Base: `/api/family`
+
+### GET `/api/family/:familyId`
+
+**Parameters**: `familyId`
+
+**Tables**: enzyme_taxonomy, family_stats, enzyme_fastaa
+
+**Columns**:
+- `t`: family, component, family_pid, enzyme_id
+- `e`: enzyme_id, genbank_accession_id, translated_sequence
+- `fs`: family, variant_count, component_count, avg_identity
+
+<details>
+<summary>SQL Query</summary>
+
+```sql
+WITH family_stats AS (
+         SELECT
+           t.family,
+           COUNT(DISTINCT e.enzyme_id) as variant_count,
+           COUNT(DISTINCT t.component) FILTER (WHERE t.component IS NOT NULL) as component_count,
+           ROUND(AVG(t.family_pid) FILTER (WHERE t.family_pid IS NOT NULL AND t.family_pid < 100), 1) as avg_identity
+         FROM enzyme_taxonomy t
+         INNER JOIN enzyme_fastaa e ON t.enzyme_id = e.enzyme_id
+         WHERE t.family = $1
+         GROUP BY t.family
+       )
+       SELECT
+         fs.family as family_id,
+         e.genbank_accession_id as centroid_accession,
+         e.translated_sequence as centroid_sequence,
+         e.enzyme_id as centroid_enzyme_id,
+         fs.variant_count,
+         fs.component_count,
+         fs.avg_identity,
+         t.component as centroid_component
+       FROM family_stats fs
+       INNER JOIN enzyme_taxonomy t ON fs.family = t.family AND (t.family_pid = 100 OR t.family_pid IS NULL)
+       INNER JOIN enzyme_fastaa e ON t.enzyme_id = e.enzyme_id
+```
+</details>
+
+---
+
+### GET `/api/family/:familyId/members`
+
+**Parameters**: `familyId`
+
+**Tables**: enzyme_fastaa, enzyme_taxonomy
+
+**Columns**:
+- `e`: enzyme_id, genbank_accession_id, translated_sequence
+- `t`: family_pid, component, enzyme_id, family
+
+<details>
+<summary>SQL Query</summary>
+
+```sql
+SELECT
+           e.enzyme_id,
+           e.genbank_accession_id,
+           e.translated_sequence,
+           t.family_pid,
+           t.component
+         FROM enzyme_fastaa e
+         INNER JOIN enzyme_taxonomy t ON e.enzyme_id = t.enzyme_id
+         WHERE t.family = $1
+         ORDER BY t.family_pid DESC NULLS FIRST
+         LIMIT $2 OFFSET $3
+```
+</details>
+
+---
+
+### GET `/api/family/:familyId/umap`
+
+**Parameters**: `familyId`
+
+**Tables**: family_atlas, enzyme_taxonomy
+
+**Columns**:
+- `fa`: family_id, umap_x, umap_y, family_size, organism, taxonomy, country
+- `ec`: component, family
+
+<details>
+<summary>SQL Query</summary>
+
+```sql
+SELECT fa.family_id, fa.umap_x, fa.umap_y, fa.family_size,
+              fa.organism, fa.taxonomy, fa.country,
+              ec.component
+       FROM family_atlas fa
+       LEFT JOIN (
+         SELECT family, MIN(component) AS component
+         FROM enzyme_taxonomy
+         WHERE component IS NOT NULL
+         GROUP BY family
+       ) ec ON ec.family = fa.family_id
+```
+</details>
+
+---
+
+### GET `/api/family/:familyId/tree`
+
+**Parameters**: `familyId`
 
 **Tables**: None
 
