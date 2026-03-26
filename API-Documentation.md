@@ -6,7 +6,7 @@ This documentation is automatically generated from the route files and shows whi
 
 ---
 
-**Auto-generated**: 2026-03-25
+**Auto-generated**: 2026-03-26
 **Purpose**: Maps API endpoints to database tables/columns to identify breaking changes
 
 ---
@@ -29,6 +29,7 @@ This documentation is automatically generated from the route files and shows whi
 | `/api/enzymes/families/summary` | GET | None |
 | `/api/family/:familyId` | GET | enzyme_taxonomy, family_stats, enzyme_fastaa |
 | `/api/family/:familyId/members` | GET | enzyme_fastaa, enzyme_taxonomy |
+| `/api/family/:familyId/metadata` | GET | family_atlas |
 | `/api/family/:familyId/umap` | GET | family_atlas, enzyme_taxonomy |
 | `/api/family/:familyId/tree` | GET | None |
 | `/api/fastaa/` | GET | with_sra_and_biosample_loc_metadata, fastaa |
@@ -436,6 +437,26 @@ SELECT
          WHERE t.family = $1
          ORDER BY t.family_pid DESC NULLS FIRST
          LIMIT $2 OFFSET $3
+```
+</details>
+
+---
+
+### GET `/api/family/:familyId/metadata`
+
+**Parameters**: `familyId`
+
+**Tables**: family_atlas
+
+<details>
+<summary>SQL Query</summary>
+
+```sql
+SELECT family_id, genbank_accession_id, definition, organism, taxonomy,
+              journal, collection_date, country, family_size, umap_x, umap_y
+       FROM family_atlas
+       WHERE family_id = $1
+       LIMIT 1
 ```
 </details>
 
