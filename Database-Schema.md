@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Wed Mar 25 02:19:43 UTC 2026
+Auto-generated on Sun Mar 29 04:42:07 UTC 2026
 
 
 ## Tables
@@ -170,6 +170,7 @@ Auto-generated on Wed Mar 25 02:19:43 UTC 2026
  | family_pid | numeric | Yes |  | The amino acid full length percentage identity to the 'family' representative. The 'family' representative has a percentage identity of 100.0%. |
  | component | smallint | Yes |  |  |
  | cath_domain | text | Yes |  |  |
+ | gene | text | Yes |  |  |
 
 
 ### EXPERIMENT_METADATA Table
@@ -353,6 +354,22 @@ Auto-generated on Wed Mar 25 02:19:43 UTC 2026
  | accession | text | Yes |  |  |
  | filename | text | Yes |  |  |
  | s3_url | text | Yes |  |  |
+
+
+### ORF_DATA_LOADING Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | library | text | Yes |  |  |
+ | contig | bigint | Yes |  |  |
+ | orf_start | integer | Yes |  |  |
+ | orf_end | integer | Yes |  |  |
+ | orf_type | smallint | Yes |  |  |
+ | aa_sequence | text | Yes |  |  |
+ | protein_id | bigint | Yes |  |  |
+ | date_created | timestamp with time zone | Yes | now() |  |
 
 
 ### PDB_ACCESSIONS Table
