@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Sun Mar 29 04:42:07 UTC 2026
+Auto-generated on Sun Mar 29 22:40:14 UTC 2026
 
 
 ## Tables
@@ -40,25 +40,12 @@ Auto-generated on Sun Mar 29 04:42:07 UTC 2026
 |--------|------|----------|---------|---------|
  | genbank_accession_id | character varying | No |  |  |
  | organism | text | Yes |  |  |
- | taxonomy_id | integer | Yes |  |  |
- | protein_name | text | Yes |  |  |
- | gene_names | ARRAY | Yes |  |  |
- | subcellular_location | text | Yes |  |  |
- | signal_peptide | text | Yes |  |  |
- | protein_length | integer | Yes |  |  |
- | function_description | text | Yes |  |  |
- | lineage | ARRAY | Yes |  |  |
- | kingdom | text | Yes |  |  |
- | phylum | text | Yes |  |  |
- | class | text | Yes |  |  |
- | order_name | text | Yes |  |  |
- | family_taxonomy | text | Yes |  |  |
- | genus | text | Yes |  |  |
- | species | text | Yes |  |  |
- | strain | text | Yes |  |  |
- | isolation_source | text | Yes |  |  |
- | host | text | Yes |  |  |
- | date_entered | timestamp without time zone | Yes | now() |  |
+ | protein_id | integer | Yes |  |  |
+ | definition | text | Yes |  |  |
+ | taxonomy | text | Yes |  |  |
+ | journal | text | Yes |  |  |
+ | collection_date | text | Yes |  |  |
+ | country | text | Yes |  |  |
 
 
 ### CHROMATOGRAPHY_DATA Table
@@ -354,22 +341,6 @@ Auto-generated on Sun Mar 29 04:42:07 UTC 2026
  | accession | text | Yes |  |  |
  | filename | text | Yes |  |  |
  | s3_url | text | Yes |  |  |
-
-
-### ORF_DATA_LOADING Table
-
-**Description:** No description available
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
- | library | text | Yes |  |  |
- | contig | bigint | Yes |  |  |
- | orf_start | integer | Yes |  |  |
- | orf_end | integer | Yes |  |  |
- | orf_type | smallint | Yes |  |  |
- | aa_sequence | text | Yes |  |  |
- | protein_id | bigint | Yes |  |  |
- | date_created | timestamp with time zone | Yes | now() |  |
 
 
 ### PDB_ACCESSIONS Table
