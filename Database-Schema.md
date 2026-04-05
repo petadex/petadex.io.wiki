@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Sun Mar 29 22:40:14 UTC 2026
+Auto-generated on Sun Apr  5 04:42:17 UTC 2026
 
 
 ## Tables
@@ -155,7 +155,7 @@ Auto-generated on Sun Mar 29 22:40:14 UTC 2026
  | enzyme_id | integer | No |  | primary.key  Enzymes are the PETadex sequences amino acid sequences clustered to 90%. The sequences that compose an 'enzyme' cluster are called 'variants'. The 'variant' that is the 90% clustering centroid is the 'enzyme' representative and is given a unique numeric identifier. |
  | family | integer | Yes |  | Families are the 'enzyme' amino acid sequences clustered to 30%. The 'enzyme' that is the 90% clustering centroid is the 'family' representative and is given a unique numeric identifier. |
  | family_pid | numeric | Yes |  | The amino acid full length percentage identity to the 'family' representative. The 'family' representative has a percentage identity of 100.0%. |
- | component | smallint | Yes |  |  |
+ | component | text | Yes |  |  |
  | cath_domain | text | Yes |  |  |
  | gene | text | Yes |  |  |
 
@@ -341,6 +341,22 @@ Auto-generated on Sun Mar 29 22:40:14 UTC 2026
  | accession | text | Yes |  |  |
  | filename | text | Yes |  |  |
  | s3_url | text | Yes |  |  |
+
+
+### ORF_DATA Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | library | text | Yes |  |  |
+ | contig | bigint | Yes |  |  |
+ | orf_start | integer | Yes |  |  |
+ | orf_end | integer | Yes |  |  |
+ | orf_type | smallint | Yes |  |  |
+ | aa_sequence | text | Yes |  |  |
+ | protein_id | bigint | Yes |  |  |
+ | date_created | timestamp with time zone | Yes | now() |  |
 
 
 ### PDB_ACCESSIONS Table
@@ -731,7 +747,7 @@ Auto-generated on Sun Mar 29 22:40:14 UTC 2026
  | orf_type_description | text | Yes |  |  |
  | family | integer | Yes |  |  |
  | family_pid | numeric(4,1) | Yes |  |  |
- | component | smallint | Yes |  |  |
+ | component | text | Yes |  |  |
  | logan_protein_id | text | Yes |  |  |
  | logan_nucleotide_accession | text | Yes |  |  |
  | biosample | text | Yes |  |  |
