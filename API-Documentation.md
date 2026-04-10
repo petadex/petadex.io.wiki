@@ -6,7 +6,7 @@ This documentation is automatically generated from the route files and shows whi
 
 ---
 
-**Auto-generated**: 2026-03-30
+**Auto-generated**: 2026-04-10
 **Purpose**: Maps API endpoints to database tables/columns to identify breaking changes
 
 ---
@@ -32,7 +32,7 @@ This documentation is automatically generated from the route files and shows whi
 | `/api/family/:familyId/metadata` | GET | family_atlas |
 | `/api/family/:familyId/umap` | GET | family_atlas, enzyme_taxonomy |
 | `/api/family/:familyId/tree` | GET | None |
-| `/api/fastaa/` | GET | with_sra_and_biosample_loc_metadata, fastaa |
+| `/api/fastaa/` | GET | fastaa, with_sra_and_biosample_loc_metadata |
 | `/api/fastaa/:accession` | GET | with_sra_and_biosample_loc_metadata, fastaa |
 | `/api/gene-details/locations` | GET | None |
 | `/api/gene-details/:accession/header` | GET | with_sra_and_biosample_loc_metadata |
@@ -505,7 +505,7 @@ Base: `/api/fastaa`
 
 ### GET `/api/fastaa/`
 
-**Tables**: with_sra_and_biosample_loc_metadata, fastaa
+**Tables**: fastaa, with_sra_and_biosample_loc_metadata
 
 **Columns**:
 - `f`: accession, aa_sequence, source, synonyms, date_entered, genotype, genotype_description, synthetic, parent_accessions, parent_genes, in_gene_metadata
@@ -517,7 +517,7 @@ Base: `/api/fastaa`
 ```sql
 SELECT
         f.accession,
-        f.aa_sequence as sequence,
+        f.aa_sequence AS sequence,
         f.source,
         f.synonyms,
         f.date_entered,
@@ -527,12 +527,12 @@ SELECT
         f.parent_accessions,
         f.parent_genes,
         f.in_gene_metadata,
-        EXISTS(
-          SELECT 1
-          FROM with_sra_and_biosample_loc_metadata m
-          WHERE m.accession = f.accession
-        ) as in_sra_metadata
+        (m.accession IS NOT NULL) AS in_sra_metadata
       FROM fastaa f
+      LEFT JOIN (
+        SELECT DISTINCT accession
+        FROM with_sra_and_biosample_loc_metadata
+      ) m ON m.accession = f.accession
       ORDER BY f.accession ASC
 ```
 </details>
