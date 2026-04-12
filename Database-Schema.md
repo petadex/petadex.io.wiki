@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Sun Apr  5 04:42:17 UTC 2026
+Auto-generated on Sun Apr 12 04:51:43 UTC 2026
 
 
 ## Tables
@@ -291,6 +291,18 @@ Auto-generated on Sun Apr  5 04:42:17 UTC 2026
  | library_version | character varying(50) | Yes |  |  |
  | created_at | timestamp without time zone | Yes | CURRENT_TIMESTAMP |  |
  | updated_at | timestamp without time zone | Yes | CURRENT_TIMESTAMP |  |
+
+
+### LOGAN_ORFS Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | library_id | text | Yes |  |  |
+ | contig_id | bigint | Yes |  |  |
+ | orf_start | bigint | Yes |  |  |
+ | orf_end | bigint | Yes |  |  |
 
 
 ### LOGAN_PAZY_ACCESSIONS Table
