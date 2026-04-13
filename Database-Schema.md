@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Sun Apr 12 04:51:43 UTC 2026
+Auto-generated on Mon Apr 13 15:38:55 UTC 2026
 
 
 ## Tables
@@ -79,6 +79,18 @@ Auto-generated on Sun Apr 12 04:51:43 UTC 2026
  | product_release_molar | real | Yes |  |  |
  | product_molecular_weight | real | Yes |  |  |
  | date_entered | timestamp with time zone | Yes | now() |  |
+
+
+### COMPONENT_CATH_DICTIONARY Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | component | integer | Yes |  |  |
+ | gene | text | Yes |  |  |
+ | domain | text | Yes |  |  |
+ | cath | text | Yes |  |  |
 
 
 ### DOCKING_ANALYSIS Table
@@ -158,6 +170,19 @@ Auto-generated on Sun Apr 12 04:51:43 UTC 2026
  | component | text | Yes |  |  |
  | cath_domain | text | Yes |  |  |
  | gene | text | Yes |  |  |
+
+
+### ENZYME_TAXONOMY_FIXED Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | enzyme_id | integer | No |  |  |
+ | family | integer | Yes |  |  |
+ | family_pid | numeric | Yes |  |  |
+ | component | integer | Yes |  |  |
+ | date_entered | timestamp with time zone | Yes | now() |  |
 
 
 ### EXPERIMENT_METADATA Table
@@ -427,20 +452,6 @@ Auto-generated on Sun Apr 12 04:51:43 UTC 2026
  | orf_type | smallint | No |  | Describes the completeness of the ORF. 0 = complete + positive sense 1 = 5' partial + positive sense 2 = 3' partial + positive sense 3 = 5' and 3' partial + positive sense 4 = complete + negative sense 5 = 5' partial + negative sense 6 = 3' partial + negative sense 7 = 5' and 3' partial + negative sense |
  | protein_id | integer | No |  | primary.key  A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
  | date_entered | timestamp with time zone | No | now() |  |
-
-
-### PETADEX_LOGAN_HMMSCAN Table
-
-**Description:** No description available
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
- | id | integer | No | nextval('petadex_logan_hmmscan_id_seq'::regclass) |  |
- | target_name | character varying(255) | Yes |  |  |
- | query_name | character varying(255) | Yes |  |  |
- | full_seq_evalue | character varying(255) | Yes |  |  |
- | best1_domain_evalue | character varying(255) | Yes |  |  |
- | created_at | timestamp without time zone | Yes | CURRENT_TIMESTAMP |  |
 
 
 ### PETADEX_LOGAN_MATCHES Table
