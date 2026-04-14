@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Mon Apr 13 15:38:55 UTC 2026
+Auto-generated on Tue Apr 14 16:01:21 UTC 2026
 
 
 ## Tables
@@ -164,25 +164,14 @@ Auto-generated on Mon Apr 13 15:38:55 UTC 2026
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | enzyme_id | integer | No |  | primary.key  Enzymes are the PETadex sequences amino acid sequences clustered to 90%. The sequences that compose an 'enzyme' cluster are called 'variants'. The 'variant' that is the 90% clustering centroid is the 'enzyme' representative and is given a unique numeric identifier. |
- | family | integer | Yes |  | Families are the 'enzyme' amino acid sequences clustered to 30%. The 'enzyme' that is the 90% clustering centroid is the 'family' representative and is given a unique numeric identifier. |
- | family_pid | numeric | Yes |  | The amino acid full length percentage identity to the 'family' representative. The 'family' representative has a percentage identity of 100.0%. |
- | component | text | Yes |  |  |
- | cath_domain | text | Yes |  |  |
- | gene | text | Yes |  |  |
-
-
-### ENZYME_TAXONOMY_FIXED Table
-
-**Description:** No description available
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
  | enzyme_id | integer | No |  |  |
  | family | integer | Yes |  |  |
  | family_pid | numeric | Yes |  |  |
  | component | integer | Yes |  |  |
+ | cath_domain | text | Yes |  |  |
  | date_entered | timestamp with time zone | Yes | now() |  |
+ | gene | text | Yes |  |  |
+ | domain_name | text | Yes |  |  |
 
 
 ### EXPERIMENT_METADATA Table
@@ -769,8 +758,8 @@ Auto-generated on Mon Apr 13 15:38:55 UTC 2026
  | orf_type | smallint | Yes |  |  |
  | orf_type_description | text | Yes |  |  |
  | family | integer | Yes |  |  |
- | family_pid | numeric(4,1) | Yes |  |  |
- | component | text | Yes |  |  |
+ | family_pid | numeric | Yes |  |  |
+ | component | integer | Yes |  |  |
  | logan_protein_id | text | Yes |  |  |
  | logan_nucleotide_accession | text | Yes |  |  |
  | biosample | text | Yes |  |  |
@@ -814,6 +803,8 @@ Auto-generated on Mon Apr 13 15:38:55 UTC 2026
  | journal | text | Yes |  |  |
  | collection_date | text | Yes |  |  |
  | country | text | Yes |  |  |
+ | component | integer | Yes |  |  |
+ | cath_domain | text | Yes |  |  |
 
 
 ### FAMILY_REPRESENTATIVES Materialized View
