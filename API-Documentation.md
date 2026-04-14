@@ -6,7 +6,7 @@ This documentation is automatically generated from the route files and shows whi
 
 ---
 
-**Auto-generated**: 2026-04-10
+**Auto-generated**: 2026-04-14
 **Purpose**: Maps API endpoints to database tables/columns to identify breaking changes
 
 ---
@@ -106,23 +106,18 @@ Base: `/api/atlas`
 **Tables**: family_atlas, enzyme_taxonomy
 
 **Columns**:
-- `fa`: family_id, umap_x, umap_y, family_size, organism, taxonomy, country
-- `ec`: component, family
+- `fa`: family_id, umap_x, umap_y, family_size, organism, taxonomy, country, component
+- `et`: domain_name, cath_domain, enzyme_id
 
 <details>
 <summary>SQL Query</summary>
 
 ```sql
 SELECT fa.family_id, fa.umap_x, fa.umap_y, fa.family_size,
-              fa.organism, fa.taxonomy, fa.country,
-              ec.component
+              fa.organism, fa.taxonomy, fa.country, fa.component,
+              et.domain_name, et.cath_domain
        FROM family_atlas fa
-       LEFT JOIN (
-         SELECT family, MIN(component) AS component
-         FROM enzyme_taxonomy
-         WHERE component IS NOT NULL
-         GROUP BY family
-       ) ec ON ec.family = fa.family_id
+       LEFT JOIN enzyme_taxonomy et ON et.enzyme_id = fa.family_id
 ```
 </details>
 
@@ -469,23 +464,18 @@ SELECT family_id, genbank_accession_id, definition, organism, taxonomy,
 **Tables**: family_atlas, enzyme_taxonomy
 
 **Columns**:
-- `fa`: family_id, umap_x, umap_y, family_size, organism, taxonomy, country
-- `ec`: component, family
+- `fa`: family_id, umap_x, umap_y, family_size, organism, taxonomy, country, component
+- `et`: domain_name, cath_domain, enzyme_id
 
 <details>
 <summary>SQL Query</summary>
 
 ```sql
 SELECT fa.family_id, fa.umap_x, fa.umap_y, fa.family_size,
-              fa.organism, fa.taxonomy, fa.country,
-              ec.component
+              fa.organism, fa.taxonomy, fa.country, fa.component,
+              et.domain_name, et.cath_domain
        FROM family_atlas fa
-       LEFT JOIN (
-         SELECT family, MIN(component) AS component
-         FROM enzyme_taxonomy
-         WHERE component IS NOT NULL
-         GROUP BY family
-       ) ec ON ec.family = fa.family_id
+       LEFT JOIN enzyme_taxonomy et ON et.enzyme_id = fa.family_id
 ```
 </details>
 
