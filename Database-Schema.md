@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Tue Apr 14 16:01:21 UTC 2026
+Auto-generated on Wed Apr 15 20:35:54 UTC 2026
 
 
 ## Tables
@@ -595,6 +595,46 @@ Auto-generated on Tue Apr 14 16:01:21 UTC 2026
  | auth_srid | integer | Yes |  |  |
  | srtext | character varying(2048) | Yes |  |  |
  | proj4text | character varying(2048) | Yes |  |  |
+
+
+### SRA_METADATA Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | acc | text | No |  |  |
+ | assay_type | text | Yes |  |  |
+ | center_name | text | Yes |  |  |
+ | consent | text | Yes |  |  |
+ | experiment | text | Yes |  |  |
+ | sample_name | text | Yes |  |  |
+ | instrument | text | Yes |  |  |
+ | librarylayout | text | Yes |  |  |
+ | libraryselection | text | Yes |  |  |
+ | librarysource | text | Yes |  |  |
+ | platform | text | Yes |  |  |
+ | sample_acc | text | Yes |  |  |
+ | biosample | text | Yes |  |  |
+ | organism | text | Yes |  |  |
+ | sra_study | text | Yes |  |  |
+ | releasedate | timestamp without time zone | Yes |  |  |
+ | bioproject | text | Yes |  |  |
+ | mbytes | integer | Yes |  |  |
+ | avgspotlen | integer | Yes |  |  |
+ | mbases | integer | Yes |  |  |
+ | library_name | text | Yes |  |  |
+ | biosamplemodel_sam | text | Yes |  |  |
+ | collection_date_sam | text | Yes |  |  |
+ | geo_loc_name_country_calc | text | Yes |  |  |
+ | geo_loc_name_country_continent_calc | text | Yes |  |  |
+ | geo_loc_name_sam | text | Yes |  |  |
+ | latitude | double precision | Yes |  |  |
+ | longitude | double precision | Yes |  |  |
+ | elevation | numeric | Yes |  |  |
+ | country | text | Yes |  |  |
+ | biome | text | Yes |  |  |
+ | confidence | numeric | Yes |  |  |
 
 
 ### SYNTHESIZED_CONSTRUCTS Table
