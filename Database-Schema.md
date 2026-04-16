@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Wed Apr 15 20:35:54 UTC 2026
+Auto-generated on Thu Apr 16 20:17:33 UTC 2026
 
 
 ## Tables
@@ -845,6 +845,7 @@ Auto-generated on Wed Apr 15 20:35:54 UTC 2026
  | country | text | Yes |  |  |
  | component | integer | Yes |  |  |
  | cath_domain | text | Yes |  |  |
+ | domain_name | text | Yes |  |  |
 
 
 ### FAMILY_REPRESENTATIVES Materialized View
