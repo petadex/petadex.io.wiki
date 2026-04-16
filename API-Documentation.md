@@ -6,7 +6,7 @@ This documentation is automatically generated from the route files and shows whi
 
 ---
 
-**Auto-generated**: 2026-04-14
+**Auto-generated**: 2026-04-16
 **Purpose**: Maps API endpoints to database tables/columns to identify breaking changes
 
 ---
@@ -17,7 +17,7 @@ This documentation is automatically generated from the route files and shows whi
 |----------|--------|--------|
 | `/api/aa-seq-features/` | GET | aa_seq_features |
 | `/api/aa-seq-features/:accession` | GET | aa_seq_features |
-| `/api/atlas/umap` | GET | family_atlas, enzyme_taxonomy |
+| `/api/atlas/umap` | GET | family_atlas |
 | `/api/enzymes/` | GET | None |
 | `/api/enzymes/search` | GET | enzyme_taxonomy, family_stats, enzyme_fastaa |
 | `/api/enzymes/:enzyme_id` | GET | enzyme_fastaa, enzyme_taxonomy |
@@ -30,7 +30,7 @@ This documentation is automatically generated from the route files and shows whi
 | `/api/family/:familyId` | GET | enzyme_taxonomy, family_stats, enzyme_fastaa |
 | `/api/family/:familyId/members` | GET | enzyme_fastaa, enzyme_taxonomy |
 | `/api/family/:familyId/metadata` | GET | family_atlas |
-| `/api/family/:familyId/umap` | GET | family_atlas, enzyme_taxonomy |
+| `/api/family/:familyId/umap` | GET | family_atlas |
 | `/api/family/:familyId/tree` | GET | None |
 | `/api/fastaa/` | GET | fastaa, with_sra_and_biosample_loc_metadata |
 | `/api/fastaa/:accession` | GET | with_sra_and_biosample_loc_metadata, fastaa |
@@ -103,21 +103,16 @@ Base: `/api/atlas`
 
 ### GET `/api/atlas/umap`
 
-**Tables**: family_atlas, enzyme_taxonomy
-
-**Columns**:
-- `fa`: family_id, umap_x, umap_y, family_size, organism, taxonomy, country, component
-- `et`: domain_name, cath_domain, enzyme_id
+**Tables**: family_atlas
 
 <details>
 <summary>SQL Query</summary>
 
 ```sql
-SELECT fa.family_id, fa.umap_x, fa.umap_y, fa.family_size,
-              fa.organism, fa.taxonomy, fa.country, fa.component,
-              et.domain_name, et.cath_domain
-       FROM family_atlas fa
-       LEFT JOIN enzyme_taxonomy et ON et.enzyme_id = fa.family_id
+SELECT family_id, umap_x, umap_y, family_size,
+              organism, taxonomy, country, component,
+              cath_domain, domain_name
+       FROM family_atlas
 ```
 </details>
 
@@ -461,21 +456,16 @@ SELECT family_id, genbank_accession_id, definition, organism, taxonomy,
 
 **Parameters**: `familyId`
 
-**Tables**: family_atlas, enzyme_taxonomy
-
-**Columns**:
-- `fa`: family_id, umap_x, umap_y, family_size, organism, taxonomy, country, component
-- `et`: domain_name, cath_domain, enzyme_id
+**Tables**: family_atlas
 
 <details>
 <summary>SQL Query</summary>
 
 ```sql
-SELECT fa.family_id, fa.umap_x, fa.umap_y, fa.family_size,
-              fa.organism, fa.taxonomy, fa.country, fa.component,
-              et.domain_name, et.cath_domain
-       FROM family_atlas fa
-       LEFT JOIN enzyme_taxonomy et ON et.enzyme_id = fa.family_id
+SELECT family_id, umap_x, umap_y, family_size,
+              organism, taxonomy, country, component,
+              cath_domain, domain_name
+       FROM family_atlas
 ```
 </details>
 
