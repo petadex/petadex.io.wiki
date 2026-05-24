@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Sun May 17 05:54:08 UTC 2026
+Auto-generated on Sun May 24 06:08:04 UTC 2026
 
 
 ## Tables
@@ -571,6 +571,41 @@ Auto-generated on Sun May 17 05:54:08 UTC 2026
  | enzyme | integer | No |  |  |
  | enzyme_pid | numeric | Yes |  |  |
  | date_entered | timestamp with time zone | No | now() |  |
+
+
+### SARA_DOMAINS Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | orf_id | integer | No |  |  |
+ | domain | text | No |  |  |
+ | start_aa | integer | No |  |  |
+ | end_aa | integer | No |  |  |
+
+
+### SARA_IMPORTANT_MOTFIS Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | orf_id | integer | No |  |  |
+ | motif | text | No |  |  |
+ | start_aa | integer | No |  |  |
+ | end_aa | integer | No |  |  |
+
+
+### SARA_SIGNAL_SEQUENCES Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | orf_id | integer | No |  |  |
+ | signal_sequence | text | No |  |  |
+ | cleavage_site | integer | No |  |  |
 
 
 ### SEQ_COLLECTIONS Table
