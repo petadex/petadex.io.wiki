@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Sun May 24 06:08:04 UTC 2026
+Auto-generated on Wed May 27 19:05:23 UTC 2026
 
 
 ## Tables
@@ -307,16 +307,18 @@ Auto-generated on Sun May 24 06:08:04 UTC 2026
  | updated_at | timestamp without time zone | Yes | CURRENT_TIMESTAMP |  |
 
 
-### LOGAN_ORFS Table
+### LOGAN_CATALYTIC_ORFS Table
 
-**Description:** No description available
+**Description:** This table contains all the PAZy/BlastNR homologs retrieved from Logan using DIAMOND, which contain a complete catalytic domain, described as matching to all of the catalytic sites of a PAZyHMM.
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | library_id | text | Yes |  |  |
- | contig_id | bigint | Yes |  |  |
- | orf_start | bigint | Yes |  |  |
- | orf_end | bigint | Yes |  |  |
+ | orf_id | bigint | No |  | foreign.key refers to "orf_origins"  The PETadex ORF integer accession of the amino acid sequence. |
+ | library_id | text | No |  | foreign.key  The SRA library that contains the assembled contig from Logan. |
+ | contig | bigint | No |  | The assembled contig from Logan that contains the ORF. |
+ | orf_start | integer | No |  | The start nucleotide of the open reading frame. |
+ | orf_end | integer | No |  | The end nucleotide of the open reading frame. |
+ | orf_type | smallint | No |  | Describes the completeness and sense of the ORF. 0 = complete & sense strand 1 = 3' partial & sense strand 2 = complete & antisense strand 3 = 3' partial & antisense strand |
 
 
 ### LOGAN_PAZY_ACCESSIONS Table
@@ -358,6 +360,16 @@ Auto-generated on Sun May 24 06:08:04 UTC 2026
  | nickname | character varying | No |  |  |
 
 
+### NR_CATALYTIC_ORFS Table
+
+**Description:** PAZy homologs retrieved from the NCBI non-redundant protein database (NR) using DIAMOND2 (--very-sensitive), which contain a complete catalytic domain, described as matching to all of the catalytic sites of a PAZyHMM.
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | orf_id | bigint | No |  | foreign.key refers to "orf_origins"  The PETadex ORF integer accession of the amino acid sequence. |
+ | genbank_accession_id | text | No |  | foreign.key  The GenBank protein accession of the amino acid sequence. |
+
+
 ### OLD_ACCESSION_PDB_URLS Table
 
 **Description:** Contains the s3 url that stores each protein’s structure according to its accession
@@ -369,20 +381,25 @@ Auto-generated on Sun May 24 06:08:04 UTC 2026
  | s3_url | text | Yes |  |  |
 
 
-### ORF_DATA Table
+### ORF_ORIGINS Table
 
-**Description:** No description available
+**Description:** The database that the translated ORF was retrieved from, or the script the translated ORF was generated from. The origin in this table will direct which table to query for retrieval/generation information.
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | library | text | Yes |  |  |
- | contig | bigint | Yes |  |  |
- | orf_start | integer | Yes |  |  |
- | orf_end | integer | Yes |  |  |
- | orf_type | smallint | Yes |  |  |
- | aa_sequence | text | Yes |  |  |
- | protein_id | bigint | Yes |  |  |
- | date_created | timestamp with time zone | Yes | now() |  |
+ | orf_id | bigint | No |  | primary.key  The PETadex ORF integer accession of the amino acid sequence. |
+ | orf_origin | smallint | No |  | The origin database/script the translated ORF was retrieved/generated from: 0 = PAZy 1 = NR 2 = Logan |
+ | date_retrieval | date | No |  | The date (ISO-8601 format) the origin database was accessed or origin script was performed. |
+
+
+### PAZY_CATALYTIC_ORFS Table
+
+**Description:** Sequences retrieved from The Plastics-Active Enzymes Database (PAZy), which contain a complete catalytic domain, described as matching to all of the catalytic sites of a PAZyHMM.
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | orf_id | bigint | No |  | foreign.key refers to "orf_origins"  The PETadex ORF integer accession of the amino acid sequence. |
+ | genbank_accession_id | text | No |  | foreign.key  The GenBank protein accession of the amino acid sequence. |
 
 
 ### PDB_ACCESSIONS Table
@@ -412,35 +429,18 @@ Auto-generated on Sun May 24 06:08:04 UTC 2026
  | date_entered | timestamp with time zone | Yes |  |  |
 
 
-### PETADEX_LOGAN Table
+### PETADEX_CATALYTIC_DOMAINS Table
 
-**Description:** This contains all of the enzymes (90% pid centroids) that were discovered from the Logan database and the DIAMOND-hit open reading frames.
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
- | protein_id | integer | No |  | primary.key  A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
- | library_id | text | No |  | foreign.key  The SRA library that contains the assembled contig from Logan. |
- | contig_id | bigint | No |  | foreign.key  The assembled contig from Logan that contains the open reading frame. |
- | orf_start | integer | No |  | The start nucleotide of the open reading frame. If the ORF is partial, where the start codon is missing, then the orf_start is 0, 1 or 2. |
- | orf_end | integer | No |  | The end nucleotide of the open reading frame. |
- | orf_type | smallint | No |  | Describes the completeness of the ORF. 0 = complete + positive sense 1 = 5' partial + positive sense 2 = 3' partial + positive sense 3 = 5' and 3' partial + positive sense 4 = complete + negative sense 5 = 5' partial + negative sense 6 = 3' partial + negative sense 7 = 5' and 3' partial + negative sense |
- | created_at | timestamp with time zone | No | now() | Automatically sets the timestamp of the entry. |
-
-
-### PETADEX_LOGAN-SAVE Table
-
-**Description:** This contains all of the enzymes (90% pid centroids) that were discovered from the Logan database and the DIAMOND-hit open reading frames.
+**Description:** HMMsearch (e-value < 1e-5) top hits using PAZyHMMs, which contain a complete catalytic domain, described as matching to all of the catalytic sites of the PAZyHMM.
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | insdc_database | smallint | No |  | The International Nucleotide Sequence Database Collaboration (INSDC) source database. SRR = 0 DRR = 1 ERR = 2  |
- | library_id | integer | No |  | foreign.key  The SRA library that contains the assembled contig from Logan. |
- | contig_id | integer | No |  | foreign.key  The assembled contig from Logan that contains the open reading frame. |
- | orf_start | integer | No |  | The start nucleotide of the open reading frame. If the ORF is partial, where the start codon is missing, then the orf_start is 0, 1 or 2. |
- | orf_end | integer | No |  | The end nucleotide of the open reading frame. If the ORF is partial, where the stop codon is missing, then the orf_end is -1. |
- | orf_type | smallint | No |  | Describes the completeness of the ORF. 0 = complete + positive sense 1 = 5' partial + positive sense 2 = 3' partial + positive sense 3 = 5' and 3' partial + positive sense 4 = complete + negative sense 5 = 5' partial + negative sense 6 = 3' partial + negative sense 7 = 5' and 3' partial + negative sense |
- | protein_id | integer | No |  | primary.key  A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
- | date_entered | timestamp with time zone | No | now() |  |
+ | orf_id | bigint | No |  | foreign.key refers to "orf_origins"  The PETadex ORF integer accession of the amino acid sequence. |
+ | pazyhmm | text | No |  | foreign.key  PAZyHMM used for the HMMsearch. |
+ | domain_start | integer | No |  | First amino acid in the ORF hit by the PAZyHMM. |
+ | domain_end | integer | No |  | Last amino acid in the ORF hit by the PAZyHMM. |
+ | catalytic_residues | ARRAY | No |  | Amino acid identities corresponding the catalytic match states of the PAZyHMM. Order of the catalytic match states determined by "pazyhmms". |
+ | date_performed | date | No | '2026-05-09'::date | The date (ISO-8601) HMMsearch was ran. |
 
 
 ### PETADEX_LOGAN_MATCHES Table
@@ -453,17 +453,6 @@ Auto-generated on Sun May 24 06:08:04 UTC 2026
  | child | text | Yes |  |  |
  | identity | numeric | Yes |  |  |
  | pval | numeric | Yes |  |  |
-
-
-### PETADEX_NR Table
-
-**Description:** No description available
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
- | protein_id | integer | No |  | primary.key  A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
- | genbank_accession_id | character varying(16) | No |  | foreign.key  The genbank protein accession from PETadex NR. |
- | date_entered | timestamp with time zone | No | now() |  |
 
 
 ### PETADEX_SYNTHETIC Table
