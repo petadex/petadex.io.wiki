@@ -8,28 +8,42 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Wed May 27 19:05:23 UTC 2026
+Auto-generated on Sun May 31 06:26:01 UTC 2026
 
 
 ## Tables
 
-### AA_SEQ_FEATURES Table
+### 30PID_SUPERFAMILY_CLUSTERS Table
 
-**Description:** Contains per-residue physicochemical feature profiles for protein sequences. Each feature (mass, pi, hpath, pka, pkb, inter, octan) is stored as an array with one value per amino acid position, enabling protein characterization and machine learning analysis.
+**Description:** DIAMOND clustering of PETadex 60pid family centroids by 30% shared amino acid identity. Clustering is forward compatible: new sequences are put into existing clusters, and the ones that do not align are then clustered. The order of database clustering was hierarchical: PAZy then NR, then Logan. 
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | accession | text | No |  |  |
- | sequence | text | No |  |  |
- | sequence_length | integer | Yes |  |  |
- | created_at | timestamp without time zone | Yes | now() |  |
- | mass | ARRAY | Yes |  |  |
- | pi | ARRAY | Yes |  |  |
- | inter | ARRAY | Yes |  |  |
- | octan | ARRAY | Yes |  |  |
- | hpath | ARRAY | Yes |  |  |
- | pka | ARRAY | Yes |  |  |
- | pkb | ARRAY | Yes |  |  |
+ | 30pid_superfamily_id | integer | No |  | primary.key  The integer accession of the 30 percent identity clusters within the PETadex. |
+ | centroid_orf_id | bigint | No |  | foreign.key refers to "orf_origins"  The PETadex ORF integer accession of 30 percent identity cluster centroid. |
+ | date_clustered | date | No |  | The date (ISO-8601 format) the clustering algorithm was performed. |
+
+
+### 60PID_FAMILY_CLUSTERS Table
+
+**Description:** DIAMOND clustering of PETadex 90pid centroids by 60% shared amino acid identity. Clustering is forward compatible: new sequences are put into existing clusters, and the ones that do not align are then clustered. The order of database clustering was hierarchical: PAZy then NR, then Logan. 
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | 60pid_family_id | bigint | No |  | primary.key  The integer accession of the 60 percent identity clusters within the PETadex. |
+ | centroid_orf_id | bigint | No |  | foreign.key refers to "orf_origins"  The PETadex ORF integer accession of 60 percent identity cluster centroid. |
+ | date_clustered | date | No |  | The date (ISO-8601 format) the clustering algorithm was performed. |
+
+
+### 90PID_ENZYME_CLUSTERS Table
+
+**Description:** DIAMOND clustering of PETadex orfs by 90% shared amino acid identity. Clustering is forward compatible: new sequences are put into existing clusters, and the ones that do not align are then clustered. The order of database clustering was hierarchical: PAZy then NR, then Logan. 
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | 90pid_enzyme_id | bigint | No |  | primary.key  The integer accession of the 90 percent identity clusters within the PETadex. |
+ | centroid_orf_id | integer | No |  | foreign.key refers to "orf_origins"  The PETadex ORF integer accession of 90 percent identity cluster centroid. |
+ | date_clustered | date | No |  | The date (ISO-8601 format) the clustering algorithm was performed. |
 
 
 ### BLAST_NR_METADATA Table
@@ -46,39 +60,6 @@ Auto-generated on Wed May 27 19:05:23 UTC 2026
  | journal | text | Yes |  |  |
  | collection_date | text | Yes |  |  |
  | country | text | Yes |  |  |
-
-
-### CHROMATOGRAPHY_DATA Table
-
-**Description:** No description available
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
- | chromatogram_id | character varying(7) | No |  | Accession that refers to the chromatogram / chromatography run. Has two letters that refers to the assay name and 5 letters that refers to the individual chromatograph in the assay. ex. HC00001 for the first run of the Halo Chromatography assay |
- | retention_time_minutes | ARRAY | Yes |  | The outputted retention time in minutes. |
- | relative_intensity | ARRAY | Yes |  | The outputted relative intensity for each given retention timepoint. |
- | gene_id | text | Yes |  | The gene of the protein that is being expressed. Refers to "gene_metadata" |
- | plasmid_id | text | Yes |  | Refers to the plasmid the gene was cloned into |
- | experimental_condition_id | text | Yes |  | The conditions that the reaction took place in. Refers to 'experimental_conditions' |
- | methods | text | Yes |  | Refers to 'experimental_methods' |
- | exp_id | character varying | Yes |  | Refers to 'experiment_metadata' |
- | operator | text | Yes |  | Who was in charge of the plate |
- | date_created | timestamp with time zone | Yes |  | When the reaction started |
- | date_read | timestamp with time zone | Yes |  | When the sample was measured. |
- | date_entered | timestamp with time zone | Yes | now() | Auto |
-
-
-### CHROMATOGRAPHY_PEAKS Table
-
-**Description:** No description available
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
- | chromatograph_id | character varying(7) | No |  |  |
- | product_identity | text | No |  |  |
- | product_release_molar | real | Yes |  |  |
- | product_molecular_weight | real | Yes |  |  |
- | date_entered | timestamp with time zone | Yes | now() |  |
 
 
 ### COMPONENT_CATH_DICTIONARY Table
@@ -172,38 +153,6 @@ Auto-generated on Wed May 27 19:05:23 UTC 2026
  | date_entered | timestamp with time zone | Yes | now() |  |
  | gene | text | Yes |  |  |
  | domain_name | text | Yes |  |  |
-
-
-### EXPERIMENT_METADATA Table
-
-**Description:** No description available
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
- | exp_id | character varying | No |  |  |
- | exp_name | text | Yes |  |  |
- | description | text | Yes |  |  |
- | objective | text | Yes |  |  |
- | reference | text | Yes |  |  |
- | date_entered | timestamp with time zone | Yes | now() |  |
-
-
-### EXPERIMENTAL_CONDITIONS Table
-
-**Description:** No description available
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
- | experimental_condition_id | character varying(8) | No |  | primary.key The conditions that dictate the activity of a given construct within an experiment. ex. CND00001 |
- | substrates | ARRAY | Yes |  | foreign.key for substrate_metadata A list of the substrates present within the experimental conditions. ex. {bhet,mhet} |
- | substrate_molarities | ARRAY | Yes |  | A list of the molar concentrations of the substrates with the same order as the column 'substrates' ex. {0.0125, 0.0025} |
- | inhibitors | ARRAY | Yes |  | foreign.key for inhibitor_metadata A list of the inhibitors present within the experimental conditions. ex. {benzamidine, chlorogenic_acid} |
- | inhibitor_molaries | ARRAY | Yes |  | A list of the molar concentrations of the inhibitors with the same order as the column 'inhibitors' ex. {0.0125, 0.0025} |
- | ph | real | Yes |  |  |
- | temp_celsius | real | Yes |  |  |
- | is_purified_protein | boolean | Yes |  |  |
- | organism | text | Yes |  |  |
- | date_entered | timestamp with time zone | Yes | now() |  |
 
 
 ### FAMILY_UMAP_COORDINATES Table
@@ -309,7 +258,7 @@ Auto-generated on Wed May 27 19:05:23 UTC 2026
 
 ### LOGAN_CATALYTIC_ORFS Table
 
-**Description:** This table contains all the PAZy/BlastNR homologs retrieved from Logan using DIAMOND, which contain a complete catalytic domain, described as matching to all of the catalytic sites of a PAZyHMM.
+**Description:** This table contains all the PAZy/BlastNR homologs retrieved from Logan using DIAMOND, which contain a complete catalytic domain, described as matching to all of the catalytic sites of a PAZy HMM.
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -362,23 +311,12 @@ Auto-generated on Wed May 27 19:05:23 UTC 2026
 
 ### NR_CATALYTIC_ORFS Table
 
-**Description:** PAZy homologs retrieved from the NCBI non-redundant protein database (NR) using DIAMOND2 (--very-sensitive), which contain a complete catalytic domain, described as matching to all of the catalytic sites of a PAZyHMM.
+**Description:** PAZy homologs retrieved from the NCBI non-redundant protein database (NR) using DIAMOND2 (--very-sensitive), which contain a complete catalytic domain, described as matching to all of the catalytic sites of a PAZy HMM.
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | orf_id | bigint | No |  | foreign.key refers to "orf_origins"  The PETadex ORF integer accession of the amino acid sequence. |
  | genbank_accession_id | text | No |  | foreign.key  The GenBank protein accession of the amino acid sequence. |
-
-
-### OLD_ACCESSION_PDB_URLS Table
-
-**Description:** Contains the s3 url that stores each protein’s structure according to its accession
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
- | accession | text | Yes |  |  |
- | filename | text | Yes |  |  |
- | s3_url | text | Yes |  |  |
 
 
 ### ORF_ORIGINS Table
@@ -394,12 +332,22 @@ Auto-generated on Wed May 27 19:05:23 UTC 2026
 
 ### PAZY_CATALYTIC_ORFS Table
 
-**Description:** Sequences retrieved from The Plastics-Active Enzymes Database (PAZy), which contain a complete catalytic domain, described as matching to all of the catalytic sites of a PAZyHMM.
+**Description:** Sequences retrieved from The Plastics-Active Enzymes Database (PAZy), which contain a complete catalytic domain, described as matching to all of the catalytic sites of a PAZy HMM.
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | orf_id | bigint | No |  | foreign.key refers to "orf_origins"  The PETadex ORF integer accession of the amino acid sequence. |
  | genbank_accession_id | text | No |  | foreign.key  The GenBank protein accession of the amino acid sequence. |
+
+
+### PAZY_HMMS Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | pazy_hmm_id | text | No |  |  |
+ | domain | text | No |  |  |
 
 
 ### PDB_ACCESSIONS Table
@@ -431,16 +379,28 @@ Auto-generated on Wed May 27 19:05:23 UTC 2026
 
 ### PETADEX_CATALYTIC_DOMAINS Table
 
-**Description:** HMMsearch (e-value < 1e-5) top hits using PAZyHMMs, which contain a complete catalytic domain, described as matching to all of the catalytic sites of the PAZyHMM.
+**Description:** HMMsearch (e-value < 1e-5) top hits using PAZy HMMs, which contain a complete catalytic domain, described as matching to all of the catalytic sites of the PAZy HMM.
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | orf_id | bigint | No |  | foreign.key refers to "orf_origins"  The PETadex ORF integer accession of the amino acid sequence. |
- | pazyhmm | text | No |  | foreign.key  PAZyHMM used for the HMMsearch. |
- | domain_start | integer | No |  | First amino acid in the ORF hit by the PAZyHMM. |
- | domain_end | integer | No |  | Last amino acid in the ORF hit by the PAZyHMM. |
- | catalytic_residues | ARRAY | No |  | Amino acid identities corresponding the catalytic match states of the PAZyHMM. Order of the catalytic match states determined by "pazyhmms". |
+ | pazy_hmm_id | text | No |  | foreign.key refers to "pazy_hmms"  PAZy HMM used for the HMMsearch. |
+ | domain_start | integer | No |  | First amino acid in the ORF hit by the PAZy HMM. |
+ | domain_end | integer | No |  | Last amino acid in the ORF hit by the PAZy HMM. |
+ | catalytic_residues | ARRAY | No |  | Amino acid identities corresponding the catalytic match states of the PAZy HMM. Order of the catalytic match states determined by "pazy_hmms". |
  | date_performed | date | No | '2026-05-09'::date | The date (ISO-8601) HMMsearch was ran. |
+
+
+### PETADEX_CLUSTERING Table
+
+**Description:** No description available
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | orf_id | bigint | No |  |  |
+ | 90pid_enzyme_id | bigint | No |  |  |
+ | 60pid_family_id | integer | No |  |  |
+ | 30pid_superfamily_id | integer | No |  |  |
 
 
 ### PETADEX_LOGAN_MATCHES Table
@@ -525,41 +485,6 @@ Auto-generated on Wed May 27 19:05:23 UTC 2026
  | p(cleavage) | double precision | Yes |  | Probability of the predicted cleavage site |
  | script | text | Yes |  | Bash script used to automatically run the signal sequence prediction |
  | date_entered | timestamp with time zone | Yes | now() | Automatically generated |
-
-
-### PROTEIN_FASTAA Table
-
-**Description:** No description available
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
- | protein_id | integer | No |  | primary.key  A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
- | translated_sequence | text | No |  | The nucleotide sequence of the open reading frame translated into amino acids. |
-
-
-### PROTEIN_SOURCES Table
-
-**Description:** The source database that the protein was discovered from. The source database in this table will direct which table the accession/orf should be taken from.
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
- | protein_id | integer | No |  | primary.key  A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
- | source_database | smallint | No |  | The source database that was used for the homology search. 0 = BlastNR 1 = Logan 1.0 |
-
-
-### PROTEIN_TAXONOMY Table
-
-**Description:** No description available
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
- | protein_id | integer | No |  | primary.key  A protein is an amino acid sequence that is either found from natural diversity: Logan, NCBI NR, or is engineered. |
- | component | smallint | Yes |  |  |
- | family | integer | Yes |  |  |
- | family_pid | numeric | Yes |  |  |
- | enzyme | integer | No |  |  |
- | enzyme_pid | numeric | Yes |  |  |
- | date_entered | timestamp with time zone | No | now() |  |
 
 
 ### SARA_DOMAINS Table
