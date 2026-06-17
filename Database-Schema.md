@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Sun Jun 14 06:48:08 UTC 2026
+Auto-generated on Wed Jun 17 15:25:01 UTC 2026
 
 
 ## Tables
@@ -16,6 +16,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 ### 30PID_SUPERFAMILY_CLUSTERS Table
 
 **Description:** DIAMOND clustering of PETadex 60pid family centroids by 30% shared amino acid identity. Clustering is forward compatible: new sequences are put into existing clusters, and the ones that do not align are then clustered. The order of database clustering was hierarchical: PAZy then NR, then Logan. 
+
+**Estimated rows:** ~22,235
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -28,6 +30,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** DIAMOND clustering of PETadex 90pid centroids by 60% shared amino acid identity. Clustering is forward compatible: new sequences are put into existing clusters, and the ones that do not align are then clustered. The order of database clustering was hierarchical: PAZy then NR, then Logan. 
 
+**Estimated rows:** ~1,814,296
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | 60pid_family_id | bigint | No |  | primary.key  The integer accession of the 60 percent identity clusters within the PETadex. |
@@ -39,6 +43,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** DIAMOND clustering of PETadex orfs by 90% shared amino acid identity. Clustering is forward compatible: new sequences are put into existing clusters, and the ones that do not align are then clustered. The order of database clustering was hierarchical: PAZy then NR, then Logan. 
 
+**Estimated rows:** ~18,173,654
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | 90pid_enzyme_id | bigint | No |  | primary.key  The integer accession of the 90 percent identity clusters within the PETadex. |
@@ -49,6 +55,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 ### BLAST_NR_METADATA Table
 
 **Description:** No description available
+
+**Estimated rows:** ~2,736,843
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -66,6 +74,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** No description available
 
+**Estimated rows:** _not analyzed_
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | component | integer | Yes |  |  |
@@ -77,6 +87,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 ### DOCKING_ANALYSIS Table
 
 **Description:** No description available
+
+**Estimated rows:** ~4,385,957
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -92,6 +104,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** The table will contain the predicted conformation and gibbs free energy of binding for each run within a job.
 
+**Estimated rows:** ~5,069
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | docking_job_id | character varying | No |  | Accession for the docking conformation | letters refer to the software used, first set of numbers is the batch of conformations, second set of numbers refers to the conformation within the job |
@@ -104,6 +118,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 ### DOCKING_METADATA Table
 
 **Description:** No description available
+
+**Estimated rows:** _not analyzed_
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -127,6 +143,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** No description available
 
+**Estimated rows:** ~1,048,585
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | enzyme_id | integer | No |  | primary.key  Enzymes are the PETadex sequences amino acid sequences clustered to 90%. The sequences that compose an 'enzyme' cluster are called 'variants'. The 'variant' that is the 90% clustering centroid is the 'enzyme' representative and is given a unique numeric identifier. |
@@ -142,6 +160,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 ### ENZYME_TAXONOMY Table
 
 **Description:** No description available
+
+**Estimated rows:** ~1,046,402
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -159,6 +179,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** No description available
 
+**Estimated rows:** ~64,730
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | family_id | integer | No |  |  |
@@ -170,6 +192,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 ### FASTAA Table
 
 **Description:** Primary table for storing biological amino acid sequence data of wildtype and mutant enzymes.
+
+**Estimated rows:** ~602
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -190,6 +214,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** This table contains all of the metadata that is tied to a synthesized gene.
 
+**Estimated rows:** ~259
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | gene | character varying | No |  | Unique gene identifier that is the common name of the gene or accession consisting of 2 letters (refers to the accession source) and 5 numbers (refers to order of synthesis) ex. LG00001 |
@@ -206,6 +232,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 ### INTERPRO_SCAN_RESULTS Table
 
 **Description:** Stores relevant domains for the corresponding protein.
+
+**Estimated rows:** ~3,771
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -260,6 +288,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** This table contains all the PAZy/BlastNR homologs retrieved from Logan using DIAMOND, which contain a complete catalytic domain, described as matching to all of the catalytic sites of a PAZy HMM.
 
+**Estimated rows:** ~302,432,416
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | orf_id | bigint | No |  | foreign.key refers to "orf_origins"  The PETadex ORF integer accession of the amino acid sequence. |
@@ -274,6 +304,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** No description available
 
+**Estimated rows:** _not analyzed_
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | protein_id | text | No |  |  |
@@ -287,6 +319,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 ### NCBI_METADATA Table
 
 **Description:** No description available
+
+**Estimated rows:** ~64,730
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -304,6 +338,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** Unique Adjustive-Noun Nickname for each protein.primary.key | Adjective + NounFrom: https://gist.github.com/hugsy/8910dc78d208e40de42deb29e62df913#file-english-adjectives-txt
 
+**Estimated rows:** ~2,040,636
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | nickname | character varying | No |  |  |
@@ -313,15 +349,32 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** PAZy homologs retrieved from the NCBI non-redundant protein database (NR) using DIAMOND2 (--very-sensitive), which contain a complete catalytic domain, described as matching to all of the catalytic sites of a PAZy HMM.
 
+**Estimated rows:** ~4,723,128
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | orf_id | bigint | No |  | foreign.key refers to "orf_origins"  The PETadex ORF integer accession of the amino acid sequence. |
  | genbank_accession_id | text | No |  | foreign.key  The GenBank protein accession of the amino acid sequence. |
 
 
+### ORF_OFFSET Table
+
+**Description:** Index table used by frontend for finding sequence from the fasta file quickly.
+
+**Estimated rows:** ~307,155,744
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | orf_id | bigint | No |  |  |
+ | byte_offset | bigint | No |  |  |
+ | byte_length | integer | No |  |  |
+
+
 ### ORF_ORIGINS Table
 
 **Description:** The database that the translated ORF was retrieved from, or the script the translated ORF was generated from. The origin in this table will direct which table to query for retrieval/generation information.
+
+**Estimated rows:** ~307,155,744
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -334,6 +387,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** Sequences retrieved from The Plastics-Active Enzymes Database (PAZy), which contain a complete catalytic domain, described as matching to all of the catalytic sites of a PAZy HMM.
 
+**Estimated rows:** ~211
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | orf_id | bigint | No |  | foreign.key refers to "orf_origins"  The PETadex ORF integer accession of the amino acid sequence. |
@@ -344,6 +399,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** No description available
 
+**Estimated rows:** _not analyzed_
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | pazy_hmm_id | text | No |  |  |
@@ -353,6 +410,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 ### PDB_ACCESSIONS Table
 
 **Description:** Describes the pdb_id for each accession, which can be linked in the s3 bucket to the pdb file. It also contains relevant metadata. 
+
+**Estimated rows:** ~358
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -369,6 +428,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** No description available
 
+**Estimated rows:** _not analyzed_
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | protein_id | integer | No |  |  |
@@ -380,6 +441,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 ### PETADEX_CATALYTIC_DOMAINS Table
 
 **Description:** HMMsearch (e-value < 1e-5) top hits using PAZy HMMs, which contain a complete catalytic domain, described as matching to all of the catalytic sites of the PAZy HMM.
+
+**Estimated rows:** ~307,175,776
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -395,6 +458,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** No description available
 
+**Estimated rows:** ~307,161,920
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | orf_id | bigint | No |  |  |
@@ -407,6 +472,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** No description available
 
+**Estimated rows:** ~448,790
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | parent | text | Yes |  |  |
@@ -418,6 +485,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 ### PETADEX_SYNTHETIC Table
 
 **Description:** Contains the amino acid sequences of proteins (synthetic proteins) derived from natural proeins.
+
+**Estimated rows:** ~64
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -433,6 +502,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 ### PLATE_DATA Table
 
 **Description:** This table contains all of the output readings from plate assays.
+
+**Estimated rows:** ~27,648
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -452,6 +523,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 ### PLATE_METADATA Table
 
 **Description:** Relevant metadata for each plate assay, corresponds to plate_data
+
+**Estimated rows:** ~72
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -474,6 +547,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** Signal peptide cleavage site of sequences from fastaa table predicted using SignalP 6.0
 
+**Estimated rows:** ~516
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | id | integer | No | nextval('predicted_signal_sequence_id_seq'::regclass) |  |
@@ -491,6 +566,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** No description available
 
+**Estimated rows:** _not analyzed_
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | orf_id | integer | No |  |  |
@@ -502,6 +579,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 ### SARA_IMPORTANT_MOTFIS Table
 
 **Description:** No description available
+
+**Estimated rows:** _not analyzed_
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -515,6 +594,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** No description available
 
+**Estimated rows:** _not analyzed_
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | orf_id | integer | No |  |  |
@@ -526,6 +607,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** Contains the dataset that each sequence is associated with [pulled from]
 
+**Estimated rows:** ~4
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | collection | text | No |  | primary.key | Experiment / collection name |
@@ -536,6 +619,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 ### SPATIAL_REF_SYS Table
 
 **Description:** No description available
+
+**Estimated rows:** ~8,500
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -549,6 +634,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 ### SRA_METADATA Table
 
 **Description:** No description available
+
+**Estimated rows:** ~8,273,489
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -590,6 +677,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** Contains the vectors used to produce a synthetic protein, whose activity has been validated in a wet lab experiment.
 
+**Estimated rows:** ~516
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | construct_id | integer | No | nextval('construct_id_seq'::regclass) | Primary key. Unique identifier for plasmids cloned with the genes of synthetic proteins. The identifier is an integer. |
@@ -606,6 +695,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** No description available
 
+**Estimated rows:** _not analyzed_
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | accession | character varying | Yes |  |  |
@@ -615,6 +706,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 ### TEMP_LOGAN_GENBANK Table
 
 **Description:** No description available
+
+**Estimated rows:** ~90
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -626,6 +719,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** No description available
 
+**Estimated rows:** ~180
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | accession | character varying | Yes |  |  |
@@ -635,6 +730,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 ### TEMP_LOGAN_SYNTHETIC Table
 
 **Description:** No description available
+
+**Estimated rows:** ~64
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -649,6 +746,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 ### TEMP_LOGAN_UNIPROT Table
 
 **Description:** No description available
+
+**Estimated rows:** _not analyzed_
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -669,6 +768,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 
 **Description:** This table contains all of the output readings from plate assays.
 
+**Estimated rows:** _not analyzed_
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | well_id | integer | No | nextval('well_id_seq'::regclass) | Primary key. A unique identifier for the measurement taken/calculated from a plate assay. |
@@ -685,6 +786,8 @@ Auto-generated on Sun Jun 14 06:48:08 UTC 2026
 ### VARIANT_DICTIONARY Table
 
 **Description:** No description available
+
+**Estimated rows:** ~2,735,959
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
