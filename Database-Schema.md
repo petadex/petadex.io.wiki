@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Wed Jun 17 15:25:01 UTC 2026
+Auto-generated on Wed Jun 17 16:09:43 UTC 2026
 
 
 ## Tables
@@ -359,7 +359,7 @@ Auto-generated on Wed Jun 17 15:25:01 UTC 2026
 
 ### ORF_OFFSET Table
 
-**Description:** Index table used by frontend for finding sequence from the fasta file quickly.
+**Description:** Index table used by frontend for finding sequence from the fasta file quickly. Byte-offset and length references the full 300M fasta file in s3.
 
 **Estimated rows:** ~307,155,744
 
@@ -805,6 +805,8 @@ Auto-generated on Wed Jun 17 15:25:01 UTC 2026
 
 **Description:** No description available
 
+**Estimated rows:** ~27,648
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | plasmid | character varying | Yes |  |  |
@@ -825,6 +827,8 @@ Auto-generated on Wed Jun 17 15:25:01 UTC 2026
 
 **Description:** No description available
 
+**Estimated rows:** ~64,730
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | family_id | integer | Yes |  |  |
@@ -837,6 +841,8 @@ Auto-generated on Wed Jun 17 15:25:01 UTC 2026
 ### ENZYME_METADATA_EXPLORER Materialized View
 
 **Description:** No description available
+
+**Estimated rows:** ~1,047,216
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -870,6 +876,8 @@ Auto-generated on Wed Jun 17 15:25:01 UTC 2026
 
 **Description:** No description available
 
+**Estimated rows:** _not analyzed_
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | total_enzymes | bigint | Yes |  |  |
@@ -881,6 +889,8 @@ Auto-generated on Wed Jun 17 15:25:01 UTC 2026
 ### FAMILY_ATLAS Materialized View
 
 **Description:** No description available
+
+**Estimated rows:** ~64,730
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -904,6 +914,8 @@ Auto-generated on Wed Jun 17 15:25:01 UTC 2026
 
 **Description:** No description available
 
+**Estimated rows:** ~64,730
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | family_id | integer | Yes |  |  |
@@ -914,6 +926,8 @@ Auto-generated on Wed Jun 17 15:25:01 UTC 2026
 ### LOGAN_MATCH_NODES_UNIQUE Materialized View
 
 **Description:** No description available
+
+**Estimated rows:** ~367,104
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -926,6 +940,8 @@ Auto-generated on Wed Jun 17 15:25:01 UTC 2026
 ### PLATE_ACTIVITY_VIEW Materialized View
 
 **Description:** No description available
+
+**Estimated rows:** _not analyzed_
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -958,6 +974,8 @@ Auto-generated on Wed Jun 17 15:25:01 UTC 2026
 
 **Description:** No description available
 
+**Estimated rows:** ~394
+
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
  | accession | character varying | Yes |  |  |
@@ -977,6 +995,8 @@ Auto-generated on Wed Jun 17 15:25:01 UTC 2026
 ### WITH_SRA_METADATA Materialized View
 
 **Description:** No description available
+
+**Estimated rows:** ~192
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -1007,6 +1027,8 @@ Auto-generated on Wed Jun 17 15:25:01 UTC 2026
 ### WITH_STAT_DATA Materialized View
 
 **Description:** petadex sequences labeled with sra stat data
+
+**Estimated rows:** ~162
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
