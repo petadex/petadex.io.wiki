@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Wed Jun 17 16:09:43 UTC 2026
+Auto-generated on Fri Jun 19 16:34:38 UTC 2026
 
 
 ## Tables
@@ -823,6 +823,103 @@ Auto-generated on Wed Jun 17 16:09:43 UTC 2026
  | synonyms | character varying[] | Yes |  |  |
 
 
+### BLOCK_30PID Materialized View
+
+**Description:** No description available
+
+**Estimated rows:** ~22,235
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | level | text | Yes |  |  |
+ | cluster_id | integer | Yes |  |  |
+ | centroid_orf_id | bigint | Yes |  |  |
+ | centroid_accession | character varying | Yes |  |  |
+ | centroid_source | text | Yes |  |  |
+ | member_count | bigint | Yes |  |  |
+ | child_count | bigint | Yes |  |  |
+ | n_pazy | bigint | Yes |  |  |
+ | n_nr | bigint | Yes |  |  |
+ | n_sra | bigint | Yes |  |  |
+ | dominant_organism | text | Yes |  |  |
+ | distinct_organism_count | bigint | Yes |  |  |
+ | centroid_cath_domain | text | Yes |  |  |
+ | centroid_domain_name | text | Yes |  |  |
+ | centroid_component | integer | Yes |  |  |
+
+
+### BLOCK_60PID Materialized View
+
+**Description:** No description available
+
+**Estimated rows:** ~1,814,166
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | level | text | Yes |  |  |
+ | cluster_id | bigint | Yes |  |  |
+ | centroid_orf_id | bigint | Yes |  |  |
+ | centroid_accession | character varying | Yes |  |  |
+ | centroid_source | text | Yes |  |  |
+ | member_count | bigint | Yes |  |  |
+ | child_count | bigint | Yes |  |  |
+ | n_pazy | bigint | Yes |  |  |
+ | n_nr | bigint | Yes |  |  |
+ | n_sra | bigint | Yes |  |  |
+ | dominant_organism | text | Yes |  |  |
+ | distinct_organism_count | bigint | Yes |  |  |
+ | centroid_cath_domain | text | Yes |  |  |
+ | centroid_domain_name | text | Yes |  |  |
+ | centroid_component | integer | Yes |  |  |
+
+
+### BLOCK_90PID Materialized View
+
+**Description:** No description available
+
+**Estimated rows:** ~18,172,364
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | level | text | Yes |  |  |
+ | cluster_id | bigint | Yes |  |  |
+ | centroid_orf_id | integer | Yes |  |  |
+ | centroid_accession | character varying | Yes |  |  |
+ | centroid_source | text | Yes |  |  |
+ | member_count | bigint | Yes |  |  |
+ | child_count | bigint | Yes |  |  |
+ | n_pazy | bigint | Yes |  |  |
+ | n_nr | bigint | Yes |  |  |
+ | n_sra | bigint | Yes |  |  |
+ | dominant_organism | text | Yes |  |  |
+ | distinct_organism_count | bigint | Yes |  |  |
+ | centroid_cath_domain | text | Yes |  |  |
+ | centroid_domain_name | text | Yes |  |  |
+ | centroid_component | integer | Yes |  |  |
+
+
+### CORPUS_SUMMARY Materialized View
+
+**Description:** No description available
+
+**Estimated rows:** ~1
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | id | integer | Yes |  |  |
+ | total_enzymes | bigint | Yes |  |  |
+ | total_families | bigint | Yes |  |  |
+ | total_components | bigint | Yes |  |  |
+ | total_variants | bigint | Yes |  |  |
+ | pazy_total | bigint | Yes |  |  |
+ | nr_total | bigint | Yes |  |  |
+ | sra_total | bigint | Yes |  |  |
+ | catalytic_core_total | bigint | Yes |  |  |
+ | clusters_90pid | bigint | Yes |  |  |
+ | clusters_60pid | bigint | Yes |  |  |
+ | clusters_30pid | bigint | Yes |  |  |
+
+
 ### ENZYME_FAMILY_SUMMARY Materialized View
 
 **Description:** No description available
@@ -968,6 +1065,20 @@ Auto-generated on Wed Jun 17 16:09:43 UTC 2026
  | date_read | timestamp with time zone | Yes |  |  |
  | data_date_entered | timestamp with time zone | Yes |  |  |
  | metadata_date_entered | timestamp with time zone | Yes |  |  |
+
+
+### SEARCH_INDEX Materialized View
+
+**Description:** No description available
+
+**Estimated rows:** ~319,351,168
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | match_value | text | Yes |  |  |
+ | match_type | text | Yes |  |  |
+ | result_kind | text | Yes |  |  |
+ | orf_id | bigint | Yes |  |  |
 
 
 ### WITH_SRA_AND_BIOSAMPLE_LOC_METADATA Materialized View
