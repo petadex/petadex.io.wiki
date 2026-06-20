@@ -6,7 +6,7 @@ This documentation is automatically generated from the route files and shows whi
 
 ---
 
-**Auto-generated**: 2026-06-05
+**Auto-generated**: 2026-06-20
 **Purpose**: Maps API endpoints to database tables/columns to identify breaking changes
 
 ---
@@ -17,7 +17,8 @@ This documentation is automatically generated from the route files and shows whi
 |----------|--------|--------|
 | `/api/aa-seq-features/` | GET | aa_seq_features |
 | `/api/aa-seq-features/:accession` | GET | aa_seq_features |
-| `/api/atlas/umap` | GET | family_atlas |
+| `/api/atlas/umap` | GET | None |
+| `/api/atlas/components` | GET | None |
 | `/api/enzymes/` | GET | None |
 | `/api/enzymes/search` | GET | enzyme_taxonomy, family_stats, enzyme_fastaa |
 | `/api/enzymes/:enzyme_id` | GET | enzyme_fastaa, enzyme_taxonomy |
@@ -25,12 +26,13 @@ This documentation is automatically generated from the route files and shows whi
 | `/api/enzymes/:enzyme_id/variants` | GET | variant_dictionary |
 | `/api/enzymes/family/:family_id` | GET | enzyme_fastaa, enzyme_taxonomy |
 | `/api/enzymes/component/:component_id` | GET | enzyme_fastaa, enzyme_taxonomy |
-| `/api/enzymes/stats/overview` | GET | enzyme_stats_overview |
+| `/api/enzymes/stats/overview` | GET | enzyme_stats_overview, enzyme_taxonomy, enzyme_fastaa |
 | `/api/enzymes/families/summary` | GET | None |
 | `/api/family/:familyId` | GET | enzyme_taxonomy, family_stats, enzyme_fastaa |
 | `/api/family/:familyId/members` | GET | enzyme_fastaa, enzyme_taxonomy |
-| `/api/family/:familyId/metadata` | GET | family_atlas |
-| `/api/family/:familyId/umap` | GET | family_atlas |
+| `/api/family/:familyId/metadata` | GET | None |
+| `/api/family/:familyId/umap` | GET | None |
+| `/api/family/:familyId/tree-members` | GET | enzyme_fastaa, enzyme_taxonomy |
 | `/api/family/:familyId/tree` | GET | None |
 | `/api/fastaa/` | GET | fastaa, with_sra_and_biosample_loc_metadata |
 | `/api/fastaa/:accession` | GET | with_sra_and_biosample_loc_metadata, fastaa |
@@ -45,11 +47,16 @@ This documentation is automatically generated from the route files and shows whi
 | `/api/gene-metadata/by-accession/:accession` | GET | gene_metadata |
 | `/api/pdb/accession/:accession` | GET | pdb_accessions |
 | `/api/pdb/:pdb_id` | GET | pdb_accessions |
+| `/api/petadex-domains/by-accession/:accession` | GET | None |
+| `/api/petadex-domains/:orfId` | GET | None |
 | `/api/plate-data/comparison` | GET | accession_activity_view, gene_metadata |
 | `/api/plate-data/gene/:gene/average` | GET | plate_data, plate_metadata |
 | `/api/plate-data/gene/:gene` | GET | plate_data |
 | `/api/plate-data/activity/gene/:gene` | GET | plate_activity_view |
 | `/api/plate-data/experiment/:exp_id` | GET | plate_activity_view |
+| `/api/sara-viewer/` | GET | sara_domains, sara_important_motfis, sara_signal_sequences |
+| `/api/sara-viewer/by-accession/:accession` | GET | None |
+| `/api/sara-viewer/:orfId` | GET | None |
 | `/api/search/` | POST | None |
 | `/api/search/phylo-tree/:family_id` | GET | None |
 | `/api/search/results/:job_id` | GET | None |
@@ -103,18 +110,13 @@ Base: `/api/atlas`
 
 ### GET `/api/atlas/umap`
 
-**Tables**: family_atlas
+**Tables**: None
 
-<details>
-<summary>SQL Query</summary>
+---
 
-```sql
-SELECT family_id, umap_x, umap_y, family_size,
-              organism, taxonomy, country, component,
-              cath_domain, domain_name
-       FROM family_atlas
-```
-</details>
+### GET `/api/atlas/components`
+
+**Tables**: None
 
 ---
 
@@ -334,7 +336,7 @@ SELECT
 
 ### GET `/api/enzymes/stats/overview`
 
-**Tables**: enzyme_stats_overview
+**Tables**: enzyme_stats_overview, enzyme_taxonomy, enzyme_fastaa
 
 **Columns**:
 - `enzyme_stats_overview`: *
@@ -436,19 +438,7 @@ SELECT
 
 **Parameters**: `familyId`
 
-**Tables**: family_atlas
-
-<details>
-<summary>SQL Query</summary>
-
-```sql
-SELECT family_id, genbank_accession_id, definition, organism, taxonomy,
-              journal, collection_date, country, family_size, umap_x, umap_y
-       FROM family_atlas
-       WHERE family_id = $1
-       LIMIT 1
-```
-</details>
+**Tables**: None
 
 ---
 
@@ -456,16 +446,33 @@ SELECT family_id, genbank_accession_id, definition, organism, taxonomy,
 
 **Parameters**: `familyId`
 
-**Tables**: family_atlas
+**Tables**: None
+
+---
+
+### GET `/api/family/:familyId/tree-members`
+
+**Parameters**: `familyId`
+
+**Tables**: enzyme_fastaa, enzyme_taxonomy
+
+**Columns**:
+- `e`: enzyme_id, genbank_accession_id
+- `t`: family_pid, component, enzyme_id, family
 
 <details>
 <summary>SQL Query</summary>
 
 ```sql
-SELECT family_id, umap_x, umap_y, family_size,
-              organism, taxonomy, country, component,
-              cath_domain, domain_name
-       FROM family_atlas
+SELECT
+         e.enzyme_id,
+         e.genbank_accession_id,
+         t.family_pid,
+         t.component
+       FROM enzyme_fastaa e
+       INNER JOIN enzyme_taxonomy t ON e.enzyme_id = t.enzyme_id
+       WHERE t.family = $1
+       ORDER BY t.family_pid DESC NULLS FIRST, e.enzyme_id
 ```
 </details>
 
@@ -882,6 +889,26 @@ SELECT pdb_id, accession, technique, relaxed, date_created, date_entered, alignm
 
 ---
 
+## PetadexDomains Routes
+
+Base: `/api/petadex-domains`
+
+### GET `/api/petadex-domains/by-accession/:accession`
+
+**Parameters**: `accession`
+
+**Tables**: None
+
+---
+
+### GET `/api/petadex-domains/:orfId`
+
+**Parameters**: `orfId`
+
+**Tables**: None
+
+---
+
 ## PlateData Routes
 
 Base: `/api/plate-data`
@@ -1069,6 +1096,47 @@ SELECT
       ORDER BY gene, plate, row, column
 ```
 </details>
+
+---
+
+## SaraViewer Routes
+
+Base: `/api/sara-viewer`
+
+### GET `/api/sara-viewer/`
+
+**Tables**: sara_domains, sara_important_motfis, sara_signal_sequences
+
+<details>
+<summary>SQL Query</summary>
+
+```sql
+SELECT DISTINCT orf_id FROM (
+        SELECT orf_id FROM sara_domains
+        UNION
+        SELECT orf_id FROM sara_important_motfis
+        UNION
+        SELECT orf_id FROM sara_signal_sequences
+      ) t
+      ORDER BY orf_id ASC
+```
+</details>
+
+---
+
+### GET `/api/sara-viewer/by-accession/:accession`
+
+**Parameters**: `accession`
+
+**Tables**: None
+
+---
+
+### GET `/api/sara-viewer/:orfId`
+
+**Parameters**: `orfId`
+
+**Tables**: None
 
 ---
 
