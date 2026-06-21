@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Fri Jun 19 16:34:38 UTC 2026
+Auto-generated on Sun Jun 21 06:57:26 UTC 2026
 
 
 ## Tables
@@ -1071,7 +1071,7 @@ Auto-generated on Fri Jun 19 16:34:38 UTC 2026
 
 **Description:** No description available
 
-**Estimated rows:** ~319,351,168
+**Estimated rows:** ~319,513,664
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
@@ -1079,6 +1079,9 @@ Auto-generated on Fri Jun 19 16:34:38 UTC 2026
  | match_type | text | Yes |  |  |
  | result_kind | text | Yes |  |  |
  | orf_id | bigint | Yes |  |  |
+ | c90_id | bigint | Yes |  |  |
+ | c60_id | integer | Yes |  |  |
+ | c30_id | integer | Yes |  |  |
 
 
 ### WITH_SRA_AND_BIOSAMPLE_LOC_METADATA Materialized View
