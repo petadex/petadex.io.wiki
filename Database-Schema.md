@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Sun Jun 21 06:57:26 UTC 2026
+Auto-generated on Sun Jun 28 06:26:04 UTC 2026
 
 
 ## Tables
@@ -397,14 +397,16 @@ Auto-generated on Sun Jun 21 06:57:26 UTC 2026
 
 ### PAZY_HMMS Table
 
-**Description:** No description available
+**Description:** PHMMs created through iterative cycles of adding catalytic domains to the profile (similar to HMMER). The seed profile is the PAZy sequences for the given component, while the full profile is the BLASTnr sequences.
 
 **Estimated rows:** _not analyzed_
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | pazy_hmm_id | text | No |  |  |
- | domain | text | No |  |  |
+ | pazy_hmm_id | text | No |  | primary.key  PHMMs created through iterative cycles of adding catalytic domains to the profile (similar to HMMER). The seed profile is the PAZy sequences for the given component, while the full profile is the BLASTnr sequences. |
+ | domain | text | No |  | The common name for the catalytic domain represented by the PAZy HMM. |
+ | catalytic_residues | ARRAY | No |  | A functional descriptor for the catalytic residues that were used to determine if an ORF was catalytically complete. The order of this list is the same to "catalytic_match_states" |
+ | catalytic_match_states | ARRAY | No |  | The match states of the catalytic residues that were used to determine if an ORF was catalytically complete. The order of this list is the same to "catalytic_residues". |
 
 
 ### PDB_ACCESSIONS Table
