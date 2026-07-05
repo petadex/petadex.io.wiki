@@ -8,10 +8,45 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Sun Jun 28 06:26:04 UTC 2026
+Auto-generated on Sun Jul  5 06:11:40 UTC 2026
 
 
 ## Tables
+
+### 1.ENZYMATIC_ACTIVITIES Table
+
+**Description:** No description available
+
+**Estimated rows:** _not analyzed_
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | assay_id | bigint | No |  |  |
+ | orf_id | bigint | No |  |  |
+ | measurement_type | text | No |  |  |
+ | measurement_value | numeric | No |  |  |
+ | measurement_units | text | No |  |  |
+
+
+### 2.ASSAY_CONDITIONS Table
+
+**Description:** 
+
+**Estimated rows:** _not analyzed_
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+
+
+### 3.EXPERIMENT_METADATA Table
+
+**Description:** 
+
+**Estimated rows:** _not analyzed_
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+
 
 ### 30PID_SUPERFAMILY_CLUSTERS Table
 
@@ -24,6 +59,16 @@ Auto-generated on Sun Jun 28 06:26:04 UTC 2026
  | 30pid_superfamily_id | integer | No |  | primary.key  The integer accession of the 30 percent identity clusters within the PETadex. |
  | centroid_orf_id | bigint | No |  | foreign.key refers to "orf_origins"  The PETadex ORF integer accession of 30 percent identity cluster centroid. |
  | date_clustered | date | No |  | The date (ISO-8601 format) the clustering algorithm was performed. |
+
+
+### 4.BIBLIOGRAPHY Table
+
+**Description:** 
+
+**Estimated rows:** _not analyzed_
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
 
 
 ### 60PID_FAMILY_CLUSTERS Table
@@ -618,6 +663,21 @@ Auto-generated on Sun Jun 28 06:26:04 UTC 2026
  | created_at | timestamp with time zone | No | now() | Auto |
 
 
+### SIGNALP6_ORF_PREDICTIONS Table
+
+**Description:** SignalP 6.0 positive signal peptide predictions for PETadex ORFs. organism_mode=other, model_mode=fast. Contains only ORFs with detected signal types; OTHER rows are intentionally omitted.
+
+**Estimated rows:** ~42,530,188
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | orf_id | bigint | No |  | The PETadex ORF integer accession. Refers to orf_origins.orf_id. |
+ | top_signal | smallint | No |  | SignalP 6.0 predicted signal type, encoded as SMALLINT:     1 = SP      (Sec/SPI classical signal peptide)     2 = LIPO    (Sec/SPII lipoprotein signal peptide)     3 = TAT     (Tat/SPI twin-arginine signal peptide)     4 = TATLIPO (Tat/SPII twin-arginine lipoprotein)     5 = PILIN   (Sec/SPIII pilin-type signal peptide).     OTHER=0 rows are intentionally not stored in this positive-hit table. |
+ | signal_prob | real | No |  | Probability of the winning SignalP 6.0 signal class, 0–1. |
+ | cleavage_pos | smallint | Yes |  | Residue position after which cleavage is predicted, e.g. 21 = cut after residue 21. Also the signal peptide length in residues. |
+ | cleavage_prob | real | Yes |  | SignalP 6.0 cleavage-site probability, 0–1. May be NULL if unavailable for rare positive-label edge cases. |
+
+
 ### SPATIAL_REF_SYS Table
 
 **Description:** No description available
@@ -739,7 +799,6 @@ Auto-generated on Sun Jun 28 06:26:04 UTC 2026
 |--------|------|----------|---------|---------|
  | protein_id | bigint | Yes |  |  |
  | accession | character varying | Yes |  |  |
- | source | character varying | Yes |  |  |
  | genotype | character varying | Yes |  |  |
  | genotype_description | character varying | Yes |  |  |
  | parent_accessions | ARRAY | Yes |  |  |
