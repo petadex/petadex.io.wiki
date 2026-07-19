@@ -8,24 +8,19 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Sun Jul 12 05:34:41 UTC 2026
+Auto-generated on Sun Jul 19 05:28:50 UTC 2026
 
 
 ## Tables
 
 ### 1.ENZYMATIC_ACTIVITIES Table
 
-**Description:** No description available
+**Description:** 
 
 **Estimated rows:** _not analyzed_
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
- | assay_id | bigint | No |  |  |
- | orf_id | bigint | No |  |  |
- | measurement_type | text | No |  |  |
- | measurement_value | numeric | No |  |  |
- | measurement_units | text | No |  |  |
 
 
 ### 2.ASSAY_CONDITIONS Table
@@ -544,6 +539,34 @@ Auto-generated on Sun Jul 12 05:34:41 UTC 2026
  | engineering_method | text | No |  | The method/script used to create/engineer the amino acid sequence. |
  | date_entered | timestamp with time zone | No | now() |  |
  | parent_accessions | ARRAY | Yes |  |  |
+
+
+### PLASTIC_KINETICS_PUBLISHED Table
+
+**Description:** No description available
+
+**Estimated rows:** ~464
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | Class | text | Yes |  |  |
+ | Experiment_# | text | Yes |  |  |
+ | Enzyme | text | Yes |  |  |
+ | Species | text | Yes |  |  |
+ | Uniprot | text | Yes |  |  |
+ | GenBank | text | Yes |  |  |
+ | AA_SEQ | text | Yes |  |  |
+ | Substrate | text | Yes |  |  |
+ | Substrate_SMILES | text | Yes |  |  |
+ | Temperature | text | Yes |  |  |
+ | pH | text | Yes |  |  |
+ | Kcat_(/s) | text | Yes |  |  |
+ | Km_(M) | text | Yes |  |  |
+ | Kcat/Km_(/s/M) | text | Yes |  |  |
+ | Paper_# | text | Yes |  |  |
+ | Pubmed | text | Yes |  |  |
+ | DOI | text | Yes |  |  |
+ | Supplemental | text | Yes |  |  |
 
 
 ### PLATE_DATA Table
