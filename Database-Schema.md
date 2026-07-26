@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Sun Jul 19 05:28:50 UTC 2026
+Auto-generated on Sun Jul 26 05:38:09 UTC 2026
 
 
 ## Tables
@@ -1116,6 +1116,31 @@ Auto-generated on Sun Jul 19 05:28:50 UTC 2026
  | child | text | Yes |  |  |
  | identity | numeric | Yes |  |  |
  | pval | numeric | Yes |  |  |
+
+
+### PLASTIC_KINETICS_PUBLISHED_SUMMARY Materialized View
+
+**Description:** No description available
+
+**Estimated rows:** ~464
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | Class | text | Yes |  |  |
+ | Enzyme | text | Yes |  |  |
+ | Species | text | Yes |  |  |
+ | Uniprot | text | Yes |  |  |
+ | GenBank | text | Yes |  |  |
+ | AA_SEQ | text | Yes |  |  |
+ | Substrate | text | Yes |  |  |
+ | Substrate_SMILES | text | Yes |  |  |
+ | Temperature | text | Yes |  |  |
+ | pH | text | Yes |  |  |
+ | Kcat_(/s) | text | Yes |  |  |
+ | Km_(M) | text | Yes |  |  |
+ | Pubmed | text | Yes |  |  |
+ | DOI | text | Yes |  |  |
+ | Supplemental | text | Yes |  |  |
 
 
 ### PLATE_ACTIVITY_VIEW Materialized View
