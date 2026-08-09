@@ -8,40 +8,10 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Sun Aug  2 05:33:46 UTC 2026
+Auto-generated on Sun Aug  9 03:47:49 UTC 2026
 
 
 ## Tables
-
-### 1.ENZYMATIC_ACTIVITIES Table
-
-**Description:** 
-
-**Estimated rows:** _not analyzed_
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
-
-
-### 2.ASSAY_CONDITIONS Table
-
-**Description:** 
-
-**Estimated rows:** _not analyzed_
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
-
-
-### 3.EXPERIMENT_METADATA Table
-
-**Description:** 
-
-**Estimated rows:** _not analyzed_
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
-
 
 ### 30PID_SUPERFAMILY_CLUSTERS Table
 
@@ -54,16 +24,6 @@ Auto-generated on Sun Aug  2 05:33:46 UTC 2026
  | 30pid_superfamily_id | integer | No |  | primary.key  The integer accession of the 30 percent identity clusters within the PETadex. |
  | centroid_orf_id | bigint | No |  | foreign.key refers to "orf_origins"  The PETadex ORF integer accession of 30 percent identity cluster centroid. |
  | date_clustered | date | No |  | The date (ISO-8601 format) the clustering algorithm was performed. |
-
-
-### 4.BIBLIOGRAPHY Table
-
-**Description:** 
-
-**Estimated rows:** _not analyzed_
-
-| Column | Type | Nullable | Default | Comment |
-|--------|------|----------|---------|---------|
 
 
 ### 60PID_FAMILY_CLUSTERS Table
