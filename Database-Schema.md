@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Sun Sep 13 07:23:02 UTC 2026
+Auto-generated on Sun Sep 20 07:39:22 UTC 2026
 
 
 ## Tables
@@ -52,6 +52,52 @@ Auto-generated on Sun Sep 13 07:23:02 UTC 2026
  | date_clustered | date | No |  | The date (ISO-8601 format) the clustering algorithm was performed. |
 
 
+### BIOSAMPLE_ANNOTATION Table
+
+**Description:** No description available
+
+**Estimated rows:** ~6,794,378
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | biosample | text | No |  |  |
+ | profile | text | Yes |  |  |
+ | profile_source | text | Yes |  |  |
+ | profile_tier | smallint | Yes |  | Rule-precedence tier: 1 stated (strongest), 2 inferred, 3 form_template (weakest non-empty), 0 none. Not ordinal; use profile_evidence for display. Source: profiles/scripts/profile_rules.py TIER_NAME. |
+ | profile_evidence | text | Yes |  | stated | inferred | form_template | none. The label to show with the profile. |
+ | in_universe | boolean | Yes |  |  |
+ | evidence_depth | smallint | Yes |  |  |
+ | feature_completeness | text | Yes |  |  |
+ | has_env | boolean | Yes |  |  |
+ | has_host | boolean | Yes |  |  |
+ | has_geo | boolean | Yes |  |  |
+ | has_time | boolean | Yes |  |  |
+ | has_physical | boolean | Yes |  |  |
+ | metagenome_label | text | Yes |  |  |
+ | env_broad_scale | text | Yes |  |  |
+ | env_medium | text | Yes |  |  |
+ | isolation_source | text | Yes |  |  |
+ | host | text | Yes |  |  |
+ | species | text | Yes |  |  |
+ | bioproject | text | Yes |  |  |
+ | n_bioprojects | integer | Yes |  |  |
+ | n_runs | integer | Yes |  |  |
+ | latitude | double precision | Yes |  |  |
+ | longitude | double precision | Yes |  |  |
+ | collection_year | smallint | Yes |  |  |
+ | country_calc | text | Yes |  |  |
+ | continent_calc | text | Yes |  |  |
+ | temperature_c | double precision | Yes |  | STATED sample temperature only. Inferred T_env is not loaded (biosample_tenv v2 defect, SRA-D12). |
+ | ph | double precision | Yes |  |  |
+ | salinity_psu | double precision | Yes |  |  |
+ | salinity_class | text | Yes |  |  |
+ | depth_m | double precision | Yes |  |  |
+ | elevation_m | double precision | Yes |  |  |
+ | library_source | text | Yes |  |  |
+ | assay_type | text | Yes |  |  |
+ | snapshot_id | text | Yes |  |  |
+
+
 ### BLAST_NR_METADATA Table
 
 **Description:** No description available
@@ -68,6 +114,39 @@ Auto-generated on Sun Sep 13 07:23:02 UTC 2026
  | journal | text | Yes |  |  |
  | collection_date | text | Yes |  |  |
  | country | text | Yes |  |  |
+
+
+### CLUSTER_ANNOTATION Table
+
+**Description:** No description available
+
+**Estimated rows:** ~18,174,260
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | pid90 | bigint | No |  | Joins block_90pid.cluster_id. |
+ | centroid_orf_id | bigint | Yes |  |  |
+ | n_orfs | integer | Yes |  | NULL = cluster has no linked ORF (no environmental provenance). Distinct from 0. |
+ | n_orfs_profiled | integer | Yes |  |  |
+ | dominant_profile | text | Yes |  |  |
+ | dominant_frac | double precision | Yes |  |  |
+ | n_profiles | smallint | Yes |  |  |
+ | shannon_entropy | double precision | Yes |  |  |
+
+
+### CLUSTER_PROFILE_DISTRIBUTION Table
+
+**Description:** No description available
+
+**Estimated rows:** ~24,239,954
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | pid90 | bigint | No |  |  |
+ | profile | text | No |  |  |
+ | n_orfs | integer | Yes |  |  |
+ | n_biosamples | integer | Yes |  |  |
+ | n_bioprojects | integer | Yes |  |  |
 
 
 ### COMPONENT_CATH_DICTIONARY Table
@@ -592,6 +671,25 @@ Auto-generated on Sun Sep 13 07:23:02 UTC 2026
  | date_entered | timestamp with time zone | Yes | now() | Automatically generated |
 
 
+### PROFILE_SUMMARY Table
+
+**Description:** No description available
+
+**Estimated rows:** ~22
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | profile | text | No |  |  |
+ | n_biosamples | bigint | Yes |  |  |
+ | n_in_universe | bigint | Yes |  |  |
+ | n_stated | bigint | Yes |  |  |
+ | n_inferred | bigint | Yes |  |  |
+ | n_form_template | bigint | Yes |  |  |
+ | n_none | bigint | Yes |  |  |
+ | n_bioprojects | bigint | Yes |  |  |
+ | snapshot_id | text | Yes |  |  |
+
+
 ### SARA_DOMAINS Table
 
 **Description:** No description available
@@ -680,7 +778,7 @@ Auto-generated on Sun Sep 13 07:23:02 UTC 2026
 
 **Description:** No description available
 
-**Estimated rows:** ~8,273,489
+**Estimated rows:** ~8,276,046
 
 | Column | Type | Nullable | Default | Comment |
 |--------|------|----------|---------|---------|
