@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Sun Sep 20 07:39:22 UTC 2026
+Auto-generated on Sun Sep 27 07:56:50 UTC 2026
 
 
 ## Tables
@@ -286,6 +286,18 @@ Auto-generated on Sun Sep 20 07:39:22 UTC 2026
  | parent_accessions | ARRAY | Yes |  | The accessions used to synthesize the sequence |
  | parent_genes | ARRAY | Yes |  | The genes used to synthesize the accession  |
  | synonyms | ARRAY | Yes |  | Common names of the enzyme |
+ | in_gene_metadata | boolean | Yes |  |  |
+
+
+### FASTAA_IN_GENE_METADATA_BAK_20260924_135518 Table
+
+**Description:** No description available
+
+**Estimated rows:** ~602
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | accession | character varying | Yes |  |  |
  | in_gene_metadata | boolean | Yes |  |  |
 
 
