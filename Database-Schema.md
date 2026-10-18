@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Sun Oct 11 08:37:06 UTC 2026
+Auto-generated on Sun Oct 18 07:08:17 UTC 2026
 
 
 ## Tables
