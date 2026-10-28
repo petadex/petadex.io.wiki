@@ -6,7 +6,7 @@ This documentation is automatically generated from the route files and shows whi
 
 ---
 
-**Auto-generated**: 2026-10-27
+**Auto-generated**: 2026-10-28
 **Purpose**: Maps API endpoints to database tables/columns to identify breaking changes
 
 ---
@@ -79,6 +79,7 @@ This documentation is automatically generated from the route files and shows whi
 | `/api/search/phylo-tree/:family_id` | GET | None |
 | `/api/search/results/:job_id` | GET | None |
 | `/api/search/history` | GET | None |
+| `/api/sequence-samples/:id/samples` | GET | None |
 
 ---
 
@@ -1405,6 +1406,22 @@ Base: `/api/search`
 **Tables**: None
 
 ---
+
+## SequenceSamples Routes
+
+Base: `/api/sequence-samples`
+
+### GET `/api/sequence-samples/:id/samples`
+
+**Parameters**: `id`
+
+**Tables**: None
+
+---
+
+## SequenceSamples.test Routes
+
+Base: `/api/sequence-samples.test`
 
 ---
 
