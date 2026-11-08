@@ -8,7 +8,7 @@ This documentation is automatically generated from the live database schema.
 
 ---
 
-Auto-generated on Sun Nov  1 08:59:34 UTC 2026
+Auto-generated on Sun Nov  8 08:49:52 UTC 2026
 
 
 ## Tables
@@ -828,6 +828,59 @@ Auto-generated on Sun Nov  1 08:59:34 UTC 2026
  | confidence | numeric | Yes |  |  |
 
 
+### SUPERFAMILY_ATLAS_COORDINATES Table
+
+**Description:** No description available
+
+**Estimated rows:** ~131,538
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | superfamily_id | text | No |  |  |
+ | layout | text | No |  |  |
+ | x | double precision | No |  |  |
+ | y | double precision | No |  |  |
+
+
+### SUPERFAMILY_ATLAS_LAYOUTS Table
+
+**Description:** No description available
+
+**Estimated rows:** _not analyzed_
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | layout | text | No |  |  |
+ | label | text | No |  |  |
+ | embedding | text | No |  |  |
+ | parameters | text | No |  |  |
+ | date_computed | date | No |  |  |
+ | date_clustered | date | No |  |  |
+
+
+### SUPERFAMILY_ATLAS_METADATA Table
+
+**Description:** No description available
+
+**Estimated rows:** ~65,769
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | superfamily_id | text | No |  |  |
+ | source | text | No |  |  |
+ | cath_fold | text | No |  |  |
+ | cath_domain | text | Yes |  |  |
+ | domain_name | text | Yes |  |  |
+ | component | text | No |  |  |
+ | core_length | integer | No |  |  |
+ | n_sequences | bigint | No |  |  |
+ | n_families | integer | No |  |  |
+ | n_enzyme_clusters | integer | No |  |  |
+ | organism | text | Yes |  |  |
+ | taxonomy | text | Yes |  |  |
+ | date_clustered | date | No |  |  |
+
+
 ### SYNTHESIZED_CONSTRUCTS Table
 
 **Description:** Contains the vectors used to produce a synthetic protein, whose activity has been validated in a wet lab experiment.
@@ -1261,6 +1314,33 @@ Auto-generated on Sun Nov  1 08:59:34 UTC 2026
  | c90_id | bigint | Yes |  |  |
  | c60_id | integer | Yes |  |  |
  | c30_id | integer | Yes |  |  |
+
+
+### SUPERFAMILY_ATLAS Materialized View
+
+**Description:** No description available
+
+**Estimated rows:** ~65,769
+
+| Column | Type | Nullable | Default | Comment |
+|--------|------|----------|---------|---------|
+ | superfamily_id | text | Yes |  |  |
+ | umap_x | double precision | Yes |  |  |
+ | umap_y | double precision | Yes |  |  |
+ | tsne_x | double precision | Yes |  |  |
+ | tsne_y | double precision | Yes |  |  |
+ | source | text | Yes |  |  |
+ | cath_fold | text | Yes |  |  |
+ | cath_domain | text | Yes |  |  |
+ | domain_name | text | Yes |  |  |
+ | component | text | Yes |  |  |
+ | core_length | integer | Yes |  |  |
+ | n_sequences | bigint | Yes |  |  |
+ | n_families | integer | Yes |  |  |
+ | n_enzyme_clusters | integer | Yes |  |  |
+ | organism | text | Yes |  |  |
+ | taxonomy | text | Yes |  |  |
+ | date_clustered | date | Yes |  |  |
 
 
 ### WITH_SRA_AND_BIOSAMPLE_LOC_METADATA Materialized View
