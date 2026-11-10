@@ -1,13 +1,13 @@
-**[[Home]]**
+## [[Home]]
 
-**[[Clustering]]**
-- [[Domain|Clustering-Domain]]
-  - [[Superfamily|Clustering-Superfamily]]
-    - [[Family|Clustering-Family]]
-      - [[Enzyme|Clustering-Enzyme]]
-        - [[Protein|Clustering-Protein]]
+## [[Clustering]]
+### [[Domain|Clustering-Domain]]
+### &emsp;↳ [[Superfamily|Clustering-Superfamily]]
+### &emsp;&emsp;↳ [[Family|Clustering-Family]]
+### &emsp;&emsp;&emsp;↳ [[Enzyme|Clustering-Enzyme]]
+### &emsp;&emsp;&emsp;&emsp;↳ [[Protein|Clustering-Protein]]
 
-**Reference**
-- [[Search Results Methods]]
-- [[API Documentation]]
-- [[Database Schema]]
+## Reference
+### [[Search Results Methods]]
+### [[API Documentation]]
+### [[Database Schema]]
