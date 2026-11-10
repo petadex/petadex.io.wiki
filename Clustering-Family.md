@@ -1,15 +1,15 @@
 [[Clustering]] › **Family**
 
-A family groups [[Enzyme]] clusters whose centroids are at least **60 % identical**. It is the middle level of the hierarchy.
+A family groups [[Enzyme|Clustering-Enzyme]] clusters whose centroids are at least **60 % identical**. It is the middle level of the hierarchy.
 
 ## Definition
 
-- **Input:** the centroids of the [[Enzyme]] (90 %) clusters, clustered separately within each [[Domain]].
+- **Input:** the centroids of the [[Enzyme|Clustering-Enzyme]] (90 %) clusters, clustered separately within each [[Domain|Clustering-Domain]].
 - **Rule:** an enzyme centroid joins a family when its alignment to the family centroid has **≥ 60 % identity** and covers **≥ 90 % of its core**.
 - **Membership is inherited:** every protein in an enzyme cluster belongs to that enzyme cluster's family.
 - **Centroid:** chosen in the source order PAZy → nr → Logan.
 - **ID:** the centroid's PETadex ID, e.g. `/cluster/60/PL228`.
-- **Parent:** each family belongs to exactly one [[Superfamily]].
+- **Parent:** each family belongs to exactly one [[Superfamily|Clustering-Superfamily]].
 
 ## Counts in v260701
 

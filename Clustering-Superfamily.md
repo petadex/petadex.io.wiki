@@ -1,15 +1,15 @@
 [[Clustering]] › **Superfamily**
 
-A superfamily groups [[Family]] clusters whose centroids are at least **30 % identical**. It is the broadest identity level; only the [[Domain]] is above it.
+A superfamily groups [[Family|Clustering-Family]] clusters whose centroids are at least **30 % identical**. It is the broadest identity level; only the [[Domain|Clustering-Domain]] is above it.
 
 ## Definition
 
-- **Input:** the centroids of the [[Family]] (60 %) clusters, clustered separately within each [[Domain]].
+- **Input:** the centroids of the [[Family|Clustering-Family]] (60 %) clusters, clustered separately within each [[Domain|Clustering-Domain]].
 - **Rule:** a family centroid joins a superfamily when its alignment to the superfamily centroid has **≥ 30 % identity** and covers **≥ 90 % of its core**. Alignments use DIAMOND's `--ultra-sensitive` mode at this level.
 - **Membership is inherited:** every enzyme cluster and protein in a family belongs to that family's superfamily.
 - **Centroid:** chosen in the source order PAZy → nr → Logan.
 - **ID:** the centroid's PETadex ID, e.g. `/cluster/30/PL228`.
-- **Parent:** each superfamily belongs to exactly one [[Domain]].
+- **Parent:** each superfamily belongs to exactly one [[Domain|Clustering-Domain]].
 
 ## Counts in v260701
 

@@ -1,8 +1,8 @@
 [[Clustering]] › **Domain**
 
-The top level of the hierarchy. A domain is a structural class of catalytic core, based on CATH. PETadex v260701 has **15 domains**, and every [[Protein]] belongs to exactly one.
+The top level of the hierarchy. A domain is a structural class of catalytic core, based on CATH. PETadex v260701 has **15 domains**, and every [[Protein|Clustering-Protein]] belongs to exactly one.
 
-Domains are not identity clusters. They partition the corpus *before* clustering: the [[Enzyme]], [[Family]] and [[Superfamily]] levels are all built separately inside each domain, so no cluster spans two domains.
+Domains are not identity clusters. They partition the corpus *before* clustering: the [[Enzyme|Clustering-Enzyme]], [[Family|Clustering-Family]] and [[Superfamily|Clustering-Superfamily]] levels are all built separately inside each domain, so no cluster spans two domains.
 
 ## How a protein gets its domain
 

@@ -6,15 +6,15 @@ Five levels, from the broadest to the single sequence:
 
 | Level | What one unit is | Units in v260701 | Site route |
 |---|---|---:|---|
-| [[Domain]] | A structural domain class (CATH-based) that a catalytic core belongs to | 15 | — |
-| [[Superfamily]] | A 30 % identity cluster | 65,769 | `/cluster/30/:id` |
-| [[Family]] | A 60 % identity cluster | 3,230,662 | `/cluster/60/:id` |
-| [[Enzyme]] | A 90 % identity cluster | 32,022,716 | `/cluster/90/:id` |
-| [[Protein]] | One sequence, with one catalytic core | 298,687,346 | `/sequence/:id` |
+| [[Domain|Clustering-Domain]] | A structural domain class (CATH-based) that a catalytic core belongs to | 15 | — |
+| [[Superfamily|Clustering-Superfamily]] | A 30 % identity cluster | 65,769 | `/cluster/30/:id` |
+| [[Family|Clustering-Family]] | A 60 % identity cluster | 3,230,662 | `/cluster/60/:id` |
+| [[Enzyme|Clustering-Enzyme]] | A 90 % identity cluster | 32,022,716 | `/cluster/90/:id` |
+| [[Protein|Clustering-Protein]] | One sequence, with one catalytic core | 298,687,346 | `/sequence/:id` |
 
 - **Strictly nested.** Every protein is in exactly one enzyme cluster, every enzyme cluster in exactly one family, every family in exactly one superfamily, and every superfamily in exactly one domain. This was checked for all 15 domains.
-- **Clustered on the catalytic core, not the full sequence.** Identity and coverage are measured over the core: the region matched by the PETadex HMMs. See [[Protein]].
-- **Clustered within each domain.** The three identity levels are built separately inside each of the 15 domains, so no cluster crosses a domain boundary. See [[Domain]].
+- **Clustered on the catalytic core, not the full sequence.** Identity and coverage are measured over the core: the region matched by the PETadex HMMs. See [[Protein|Clustering-Protein]].
+- **Clustered within each domain.** The three identity levels are built separately inside each of the 15 domains, so no cluster crosses a domain boundary. See [[Domain|Clustering-Domain]].
 
 ```
 Domain (15)
@@ -62,7 +62,7 @@ A cluster is named after its **centroid** (representative) protein, e.g. `/clust
 | Family (60 %) | 3,230,662 | 1,541,646 (47.7 %) | 204 | 414,325 | 2,816,133 |
 | Superfamily (30 %) | 65,769 | 18,866 (28.7 %) | 76 | 7,991 | 57,702 |
 
-A singleton is a cluster with one member at that level. Per-domain counts are on the [[Domain]] page.
+A singleton is a cluster with one member at that level. Per-domain counts are on the [[Domain|Clustering-Domain]] page.
 
 ## Data
 

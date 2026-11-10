@@ -6,7 +6,7 @@ The smallest unit in PETadex: one protein sequence. Every other level of the [[C
 
 - **One sequence from one source:** PAZy (`PL`), NCBI nr (`NR`) or Logan (`LG`). The ID prefix gives the source.
 - **One catalytic core.** The core is the region of the sequence matched by a PETadex HMM. Only proteins with a *complete* core, carrying all catalytic residues, are in PETadex. If a protein has several HMM hits, only its single best hit is used, and only if that hit is complete.
-- **The core is what is clustered.** Identity and coverage at every level are computed over the core, not over the full-length sequence. Two proteins with near-identical cores but different flanking regions fall into the same [[Enzyme]] cluster.
+- **The core is what is clustered.** Identity and coverage at every level are computed over the core, not over the full-length sequence. Two proteins with near-identical cores but different flanking regions fall into the same [[Enzyme|Clustering-Enzyme]] cluster.
 
 ## Counts in v260701
 
@@ -23,10 +23,10 @@ Every protein belongs to exactly one cluster at each level:
 
 | Level | Column in `hierarchy.parquet` |
 |---|---|
-| [[Enzyme]] (90 %) | `c90` |
-| [[Family]] (60 %) | `c60` |
-| [[Superfamily]] (30 %) | `c30` |
-| [[Domain]] | `cath_domain` |
+| [[Enzyme|Clustering-Enzyme]] (90 %) | `c90` |
+| [[Family|Clustering-Family]] (60 %) | `c60` |
+| [[Superfamily|Clustering-Superfamily]] (30 %) | `c30` |
+| [[Domain|Clustering-Domain]] | `cath_domain` |
 
 A protein is a **centroid** when it represents a cluster; otherwise it is a **member**. A protein can be the centroid at several levels at once (e.g. a PAZy enzyme that leads its enzyme cluster, family and superfamily), but never of more than one cluster at the same level.
 

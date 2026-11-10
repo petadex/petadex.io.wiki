@@ -1,14 +1,14 @@
 [[Clustering]] › **Enzyme**
 
-An enzyme cluster groups [[Protein]]s whose catalytic cores are at least **90 % identical**. It is the finest cluster level and groups near-identical cores.
+An enzyme cluster groups [[Protein|Clustering-Protein]]s whose catalytic cores are at least **90 % identical**. It is the finest cluster level and groups near-identical cores.
 
 ## Definition
 
-- **Input:** every catalytic core in PETadex, clustered separately within each [[Domain]].
+- **Input:** every catalytic core in PETadex, clustered separately within each [[Domain|Clustering-Domain]].
 - **Rule:** a core joins a cluster when its alignment to the centroid has **≥ 90 % identity** and covers **≥ 90 % of the member core**.
 - **Centroid:** the cluster's representative protein, chosen in the source order PAZy → nr → Logan. A cluster holding a PAZy enzyme is always led by one.
 - **ID:** the centroid's PETadex ID, e.g. `/cluster/90/PL228`.
-- **Parent:** each enzyme cluster belongs to exactly one [[Family]].
+- **Parent:** each enzyme cluster belongs to exactly one [[Family|Clustering-Family]].
 
 ## Counts in v260701
 
